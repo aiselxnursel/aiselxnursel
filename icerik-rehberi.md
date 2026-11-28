@@ -32,6 +32,7 @@ Story, caption, carousel ve reels metinleri bu rehbere göre yazılır.
 - Tüm seri tek fotoğraf; sadece kutuların yeri değişir.
 - **En fazla 2 renk:** Normal metin beyaz kutuda, tırnaklı (serif) yazı. Dikkat çekmesi istenen yazılar (açılış sorusu, vurgu, karar cümlesi, CTA) tek bir vurgu renginde: bordo kutuda kalın beyaz yazı. Pembe, siyah, kırmızı gibi üçüncü bir renk kullanılmaz.
 - `#reklam` küçük, beyaz kutulu, sağ altta.
+- **Üstteki ilk ~250 px boş kalır** (Instagram profil satırı ve müzik etiketi orada). Üst metinler y≈270'ten başlar.
 - **Yüz her zaman açık kalır.** Yazılar yüzün üstünde (başın üstü), sosyal kanıt kartları ve uzun listeler yüzün altında (gövde hizası) durur.
 - Kapanış CTA: vurgu renginde kutu, "DM'den "YZ" yaz. Detayları anlatayım✨"
 

@@ -4,6 +4,7 @@ Rehberdeki görsel kurallar burada sabit:
 - En fazla 2 renk: beyaz kutu (normal metin) + bordo kutu (vurgu).
 - Tırnaklı (serif) yazı, emojiler cümle sonunda.
 - Yüz açık kalır: metin yüzün üstünde, kartlar yüzün altında.
+- Üstteki ilk ~250 px boş (Instagram profil satırı + müzik etiketi): üst metin y=270'ten başlar (UST_BASLANGIC).
 - Sosyal kanıt kartları köşesi yuvarlatılmış, gölgeli; kişisel bilgiler `card(..., whites=, blurs=)` ile kapatılır.
 - Her story'de sağ altta #reklam.
 
@@ -13,7 +14,7 @@ Kullanım (örnek):
     yuz_kontrol("foto.jpg", "grid.jpg")          # yüzün hangi y aralığında olduğunu gör
     k = card("kanit.jpg", crop=(150, 0, 1040, 835), whites=[(180, 195, 340, 240)])
     img = bg("foto.jpg")
-    stack(img, ["Beyaz kutu", ("Bordo vurgu", "bordo")], y=60)
+    stack(img, ["Beyaz kutu", ("Bordo vurgu", "bordo")], y=UST_BASLANGIC)
     place(img, k, x=270, y=1100, w=540, angle=-3)
     save(img, "story_1.jpg")
 """
@@ -21,6 +22,7 @@ import re
 from PIL import Image, ImageDraw, ImageFont, ImageOps, ImageFilter
 
 W, H = 1080, 1920
+UST_BASLANGIC = 270  # Instagram üst bölgesi + müzik etiketi altında kalsın
 SERIF = "/usr/share/fonts/truetype/liberation/LiberationSerif-Regular.ttf"
 SERIFB = "/usr/share/fonts/truetype/liberation/LiberationSerif-Bold.ttf"
 CHECK_FONT = "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf"

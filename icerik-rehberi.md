@@ -6,6 +6,8 @@ Story, caption, carousel ve reels metinleri bu rehbere göre yazılır.
 
 > **Yeni sohbette başlarken:** "Rehberi oku. Bugünün sosyal kanıtları bunlar, story yap." + 3-5 fotoğraf + ekran görüntüleri. Story görselleri depodaki `story_tasarim.py` ile üretilir (beyaz + bordo, yüz açık, düz küçük kartlar, iPhone emojisi, kart gizleme, #reklam). Fotoğraflar ve sosyal kanıtlar depoya kaydedilmez.
 
+> **Akademiyi anlatırken:** Müfredat `akademi-mufredat.md` dosyasında. İçeriklerde araç/program adları ve modüllerin içindeki bilgiler paylaşılmaz (ücretli üyelere özel). Pazarlamacı gözüyle anlatılır: ne sunuyoruz, ne öğretiyoruz/veriyoruz, kişi bununla ne yapacak. Detaya girmeden, kafa karıştırmadan.
+
 ---
 
 ## 1. Dil (sesim)

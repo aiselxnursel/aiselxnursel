@@ -1,6 +1,6 @@
 # UGC & AI Collaby Academy: Müfredat Haritası (iç kullanım)
 
-Kaynak: Skool > Classroom, 17.12.2026 itibarıyla. Toplam 173 kurs; içerik 4 dilde (Türkçe, İngilizce, Almanca, Arapça) aynı modüllerin çevirisi.
+Kaynak: Skool > Classroom, 17.12.2026 itibarıyla. Toplam 173 kurs görünüyor; içerik 5 dilde (Türkçe, İngilizce, Almanca, Arapça, İspanyolca). İspanyolca bölüm 17.12 taramasında Classroom listesinde görünmüyordu; kullanıcı var olduğunu belirtti.
 
 > **Paylaşım kuralı:** Bu dosya story ve içerik yazarken **ne sunduğumuzu anlamak** içindir. Story, caption ve carousel'lerde:
 > - Kullanılan araçların/programların adları geçmez (ör. modül adlarındaki yazılım isimleri).
@@ -21,7 +21,7 @@ Kaynak: Skool > Classroom, 17.12.2026 itibarıyla. Toplam 173 kurs; içerik 4 di
 | 5. Kendi dijital düzenini kurma | Web sitesi, otomasyon, kişisel yapay zekâ asistanı, global ödeme ve mağaza, tasarımdan satışa ürün, görsel düzenleme | İşini tek başına yürütebileceği bir düzen kurar |
 | 6. Topluluk ve fırsat alanı | MatchAI (üreticilerin portföy açıp markalarla buluştuğu platform), Akademi App (sektör ve konuma göre işletme bulma), ayda iki canlı Zoom/workshop, sertifika programları, eğitmenlik modülü, 1.4k üyelik topluluk | Yalnız ilerlemez; markalara ve işletmelere ulaşmanın yolunu görür |
 
-Her şey 4 dilde: Türkçe, İngilizce, Almanca, Arapça → yurt dışına da hizmet verebilir.
+Her şey 5 dilde: Türkçe, İngilizce, Almanca, Arapça, İspanyolca → yurt dışına da hizmet verebilir.
 
 ---
 

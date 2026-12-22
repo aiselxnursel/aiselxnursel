@@ -1,8 +1,8 @@
 """Story tasarım aracı (1080x1920).
 
 Rehberdeki görsel kurallar burada sabit:
-- Bütün yazılar beyaz kutuda siyah. Vurgu renkle değil kalın yazıyla ("kalin"). Bordo yok.
-  Story başına en fazla bir vurucu ifade "altin" kutuda (60 px civarı). Metne TL/₺ yazılmaz.
+- Bütün yazılar beyaz kutuda siyah. Önemli yerler kalın kırmızı ("kalin" ya da blok() içinde *yıldız*).
+  Bordo ve altın kutu yok. Metne TL/₺ yazılmaz.
 - Zemin: gönderinin kendi rengine uyar: zemin(*gonderi_rengi("kanit.png", (x0,y0,x1,y1))).
   Parametresiz zemin() akademi görsellerinin koyu yeşilidir. Ek arka plan görseli yok;
   bg() yalnızca kullanıcı arka plan fotoğrafı verdiyse kullanılır.
@@ -43,8 +43,7 @@ EMOJI = ImageFont.truetype("/usr/share/fonts/truetype/noto/NotoColorEmoji.ttf", 
 
 STYLES = {
     "w": dict(font=SERIF, bg=(255, 255, 255, 245), fg=(25, 25, 25)),
-    "kalin": dict(font=SERIFB, bg=(255, 255, 255, 245), fg=(15, 15, 15)),
-    "altin": dict(font=SERIFB, bg=(246, 200, 76, 255), fg=(15, 15, 15)),
+    "kalin": dict(font=SERIFB, bg=(255, 255, 255, 245), fg=(200, 16, 32)),
 }
 ZEMIN = (25, 39, 26)  # akademi görsellerinin koyu yeşili
 CHECK = "✓"
@@ -198,24 +197,50 @@ def modern(size, wght=400, wdth=91):
         return ImageFont.truetype(SERIF, size)
 
 
+KIRMIZI = (200, 16, 32)
+
+
 def blok(img, text, y, x=None, w=800, size=40):
     """Başarı story metni: tek beyaz blok, ortalı siyah yazı. Paragraflar \\n ile ayrılır.
+    *yıldız arası* önemli yerler kırmızı ve kalın yazılır.
     x: bloğun sol kenarı (verilmezse ortalı). Alt y'yi döndürür."""
-    font, es = modern(size), int(size * 1.05)
+    font, kalin, es = modern(size), modern(size, 650), int(size * 1.05)
     text = re.sub(r" (?=[\U0001F000-\U0001FFFF☀-➿])", "\u00a0", text)
-    lines = [l for p in text.split("\n") for l in _wrap(p, font, w - 44, es)]
+    lines = []  # her satır: [(tür, metin, kırmızı mı)]
+    for p in text.split("\n"):
+        duz, bayrak, on = "", [], False
+        for ch in p:
+            if ch == "*":
+                on = not on
+            else:
+                duz += ch; bayrak.append(on)
+        i = 0
+        for l in _wrap(duz, kalin, w - 44, es):
+            par, j = [], i
+            for k, t in _clusters(l):
+                if k == "e":
+                    par.append((k, t, False)); j += len(t); continue
+                for ch in t:
+                    if par and par[-1][0] == k and par[-1][2] == bayrak[j]:
+                        par[-1] = (k, par[-1][1] + ch, bayrak[j])
+                    else:
+                        par.append((k, ch, bayrak[j]))
+                    j += 1
+            lines.append(par); i = j + 1
+    gen = lambda k, t, r: es + 4 if k == "e" else (kalin if r else font).getlength(t)
     lh = int(size * 1.24)
     x = (W - w) // 2 if x is None else x
     h = lh * len(lines) + 34
     d = ImageDraw.Draw(img)
     d.rectangle([x, y, x + w, y + h], fill=(255, 255, 255))
     for i, l in enumerate(lines):
-        cx, base = x + (w - _ww(l, font, es)) / 2, y + 17 + i * lh + int(size * 0.98)
-        for k, s in _clusters(l):
+        cx, base = x + (w - sum(gen(*q) for q in l)) / 2, y + 17 + i * lh + int(size * 0.98)
+        for k, t, r in l:
             if k == "e":
-                img.alpha_composite(_emoji_img(s, es), (int(cx + 2), int(base - es * 0.86))); cx += es + 4
+                img.alpha_composite(_emoji_img(t, es), (int(cx + 2), int(base - es * 0.86)))
             else:
-                d.text((cx, base), s, font=font, fill=(15, 15, 15), anchor="ls"); cx += font.getlength(s)
+                d.text((cx, base), t, font=kalin if r else font, fill=KIRMIZI if r else (15, 15, 15), anchor="ls")
+            cx += gen(k, t, r)
     return y + h
 
 

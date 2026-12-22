@@ -34,7 +34,7 @@ Story, caption, carousel ve reels metinleri bu rehbere göre yazılır.
 - **Arka plan:** Kullanıcının yüklediği fotoğraf, tam ekran. Yüz her zaman açık kalır.
 - **Kanıtlar:** Benzer olanlar gruplanır, her grup tek story. 2-3 kart köşelere dağıtılır (ör. biri üstte, ikisi altta), ortalı dizilmez.
 - **Metin:** Tek beyaz blok, ortalanmış siyah yazı, modern tırnaklı font (`blok()`, Noto Serif dar). Satır satır ayrı kutu, altın ya da bordo kutu yok. Önemli yerler (rakam, vurucu ifade, kapanış) **kırmızı ve kalın** yazılır: `blok()` içinde `*yıldız arası*`. Story başına 2-3 vurgu, fazlası değil.
-- **Dil:** Sıcak ve coşkulu, "siz" ve "arkadaşlar" ile. Önce kanıtlardaki ortak hayat anı (seyahat, uyku, çocuk…), sonra çıkarım, en sonda hayal ettiren bir cümle. 1-2 emoji (🤍 🚀). "Sistem" yerine düzen/yöntem; kazanç vaadi yok, rakam varsa kişinin kendi sözü olarak.
+- **Dil: Marvey dili.** Doğrudan "sen". Kısa cümleler, satır satır. Akış: yanlış inanç ya da iç ses (tırnakta) → gerçek → kanıt tek cümlede → son satırda vurucu çıkarım (kırmızı). "Sorun X değil, Y." kalıbı güçlüdür. "-mış" diye aktarmak, "arkadaşlar!" ve "hayal edin / düşünsenize" kapanışları kullanılmaz. Suçlama yok, en fazla 1 emoji. Seri DM daveti ile kapanır. "Sistem" yerine düzen/yöntem; kazanç vaadi yok, rakam varsa kişinin kendi sözü olarak.
 - **#reklam:** Kartın altında beyaz, altı çizili, kutusuz (`reklam_beyaz()`).
 - Aşağıdaki düzen, fotoğraf verilmeyen ve akademi tanıtımı yapan diğer story'ler içindir. Gizlilik ve para birimi kuralları burada da geçerlidir.
 

@@ -4,7 +4,7 @@ Story, caption, carousel ve reels metinleri bu rehbere göre yazılır.
 
 > **Çalışma kuralı:** Her yeni içerikte yazmaya başlamadan önce hangi yöntemle yazılacağı sorulur. Gelen malzemeye (sosyal kanıt, konu, hedef) göre 2-3 uygun model önerilir, birinin neden en iyisi olduğu kısaca açıklanır, onay gelince yazılır. İstisna: Kullanıcı yöntemin adını söylediyse (ör. "Bu Ne Cüret 3. gün") doğrudan yazılır.
 
-> **Yeni sohbette başlarken:** "Rehberi oku. Bugünün sosyal kanıtları bunlar, story yap." + ekran görüntüleri (fotoğraf isteğe bağlı). Story görselleri depodaki `story_tasarim.py` ile üretilir (koyu yeşil düz zemin, beyaz kutuda siyah yazı, bordo yok, düz kartlar, iPhone emojisi, kart gizleme, #reklam). Fotoğraflar ve sosyal kanıtlar depoya kaydedilmez.
+> **Yeni sohbette başlarken:** "Rehberi oku. Bugünün sosyal kanıtları bunlar, story yap." + ekran görüntüleri (fotoğraf isteğe bağlı). Story görselleri depodaki `story_tasarim.py` ile üretilir (gönderiye uyumlu zemin rengi, beyaz kutuda siyah yazı, bordo yok, düz kartlar, iPhone emojisi, kart gizleme, #reklam). Fotoğraflar ve sosyal kanıtlar depoya kaydedilmez.
 
 > **Akademiyi anlatırken:** Müfredat `akademi-mufredat.md` dosyasında. İçeriklerde araç/program adları ve modüllerin içindeki bilgiler paylaşılmaz (ücretli üyelere özel). Pazarlamacı gözüyle anlatılır: ne sunuyoruz, ne öğretiyoruz/veriyoruz, kişi bununla ne yapacak. Detaya girmeden, kafa karıştırmadan.
 
@@ -31,9 +31,10 @@ Story, caption, carousel ve reels metinleri bu rehbere göre yazılır.
 **Emoji:** Az ve cümle sonunda. 🫠 😅 🤦🏻‍♀️ 🥲 😩 🥺 🤩 🚀 🌟 ✨
 
 **Story görsel düzeni**
-- **Zemin:** Akademi görselleriyle aynı koyu yeşil, düz renk (`zemin()`). Gökyüzü, laptop gibi ek arka plan görseli kullanılmaz; story'de yalnızca kullanıcının gönderdiği görseller yer alır. Kullanıcı arka plan için fotoğraf verirse tüm seri o tek fotoğrafla yapılır.
+- **Zemin (genel kural):** Zemin rengi story'deki gönderiye uyar; renk ekran görüntüsünün kendisinden alınır (`gonderi_rengi()` + `zemin()`). Ör. Telegram görüntüsünde Telegram yeşili, akademi görsellerinde koyu yeşil. Gökyüzü, laptop gibi ek arka plan görseli kullanılmaz; story'de yalnızca kullanıcının gönderdiği görseller yer alır. Kullanıcı arka plan için fotoğraf verirse tüm seri o tek fotoğrafla yapılır.
 - **Story sayısı:** Kullanıcı "tek story" dediyse metin bölünmez, hepsi tek story'ye yerleşir.
-- **Yazı:** Bütün yazılar beyaz kutuda siyah, tırnaklı (serif). Dikkat çekmesi istenen yazılar (açılış sorusu, vurgu, karar cümlesi, CTA) renkle değil, aynı beyaz kutuda **kalın** siyah yazıyla öne çıkar. **Bordo kullanılmaz**, başka renkli kutu da kullanılmaz.
+- **Yazı:** Bütün yazılar beyaz kutuda siyah, tırnaklı (serif). Dikkat çekmesi istenen yazılar (açılış sorusu, vurgu, karar cümlesi, CTA) renkle değil, aynı beyaz kutuda **kalın** siyah yazıyla öne çıkar. **Bordo kullanılmaz.** Tek istisna: story başına en fazla bir vurucu ifade (ör. “Aylık 200K”) altın sarısı kutuda kalın siyah yazılır (`"altin"`, 60 px civarı; dev boyutta değil).
+- **Para birimi yazılmaz:** Kısıtlama riskine karşı yazdığımız metinde "TL", "₺" gibi ifadeler geçmez; rakam “200K” gibi kısa ve tırnak içinde, kişinin kendi sözü olarak verilir.
 - `#reklam` küçük, beyaz kutulu, sağ altta.
 - **Sosyal kanıt kartları düz ve küçük:** Eğimsiz, ortalı, ~370-500 px genişlik. İki kart aynı story'deyse yan yana, aynı boyda.
 - **Emojiler iPhone emojisi** (Apple). Araç bunu otomatik yapar.

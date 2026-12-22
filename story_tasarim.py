@@ -2,7 +2,9 @@
 
 Rehberdeki görsel kurallar burada sabit:
 - Bütün yazılar beyaz kutuda siyah. Vurgu renkle değil kalın yazıyla ("kalin"). Bordo yok.
-- Zemin: akademi görselleriyle aynı koyu yeşil, düz renk (zemin()). Ek arka plan görseli yok;
+  Story başına en fazla bir vurucu ifade "altin" kutuda (60 px civarı). Metne TL/₺ yazılmaz.
+- Zemin: gönderinin kendi rengine uyar: zemin(*gonderi_rengi("kanit.png", (x0,y0,x1,y1))).
+  Parametresiz zemin() akademi görsellerinin koyu yeşilidir. Ek arka plan görseli yok;
   bg() yalnızca kullanıcı arka plan fotoğrafı verdiyse kullanılır.
 - Tırnaklı (serif) yazı, emojiler cümle sonunda.
 - Yüz açık kalır: metin yüzün üstünde, kartlar yüzün altında.
@@ -42,6 +44,7 @@ EMOJI = ImageFont.truetype("/usr/share/fonts/truetype/noto/NotoColorEmoji.ttf", 
 STYLES = {
     "w": dict(font=SERIF, bg=(255, 255, 255, 245), fg=(25, 25, 25)),
     "kalin": dict(font=SERIFB, bg=(255, 255, 255, 245), fg=(15, 15, 15)),
+    "altin": dict(font=SERIFB, bg=(246, 200, 76, 255), fg=(15, 15, 15)),
 }
 ZEMIN = (25, 39, 26)  # akademi görsellerinin koyu yeşili
 CHECK = "✓"
@@ -189,9 +192,22 @@ def reklam(img):
     d.line([(x, y + 33), (x + w, y + 33)], fill=(20, 20, 20), width=2)
 
 
-def zemin(renk=ZEMIN):
-    """Varsayılan arka plan: düz koyu yeşil."""
-    return Image.new("RGBA", (W, H), renk + (255,))
+def zemin(renk=ZEMIN, alt=None):
+    """Düz renk zemin; alt verilirse yukarıdan aşağı yumuşak geçiş."""
+    if alt is None:
+        return Image.new("RGBA", (W, H), renk + (255,))
+    m = Image.linear_gradient("L").resize((W, H))
+    return Image.composite(Image.new("RGB", (W, H), alt), Image.new("RGB", (W, H), renk), m).convert("RGBA")
+
+
+def gonderi_rengi(path, kutu):
+    """Ekran görüntüsünün zemin şeridinden (kutu: x0, y0, x1, y1) üst ve alt rengi alır."""
+    im = Image.open(path).convert("RGB").crop(kutu)
+
+    def ort(p):
+        px = sorted(p.resize((40, 40)).getdata(), key=sum)
+        return px[len(px) // 2]
+    return ort(im.crop((0, 0, im.width, im.height // 4))), ort(im.crop((0, im.height * 3 // 4, im.width, im.height)))
 
 
 def bg(path, fx=0.5, fy=0.5):

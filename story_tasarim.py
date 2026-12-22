@@ -1,7 +1,9 @@
 """Story tasarım aracı (1080x1920).
 
 Rehberdeki görsel kurallar burada sabit:
-- En fazla 2 renk: beyaz kutu (normal metin) + bordo kutu (vurgu).
+- Bütün yazılar beyaz kutuda siyah. Vurgu renkle değil kalın yazıyla ("kalin"). Bordo yok.
+- Zemin: akademi görselleriyle aynı koyu yeşil, düz renk (zemin()). Ek arka plan görseli yok;
+  bg() yalnızca kullanıcı arka plan fotoğrafı verdiyse kullanılır.
 - Tırnaklı (serif) yazı, emojiler cümle sonunda.
 - Yüz açık kalır: metin yüzün üstünde, kartlar yüzün altında.
 - Metin en üstten başlamaz: üstteki ~250 px Instagram profil çubuğu ve müzik
@@ -15,10 +17,9 @@ Rehberdeki görsel kurallar burada sabit:
 Kullanım (örnek):
 
     from story_tasarim import *
-    yuz_kontrol("foto.jpg", "grid.jpg")          # yüzün hangi y aralığında olduğunu gör
     k = card("kanit.jpg", crop=(150, 0, 1040, 835), whites=[(180, 195, 340, 240)])
-    img = bg("foto.jpg")
-    stack(img, ["Beyaz kutu", ("Bordo vurgu", "bordo")])   # y varsayılanı UST
+    img = zemin()                                 # fotoğraf verildiyse: yuz_kontrol(...), bg("foto.jpg")
+    stack(img, ["Normal metin", ("Vurgu", "kalin")])       # y varsayılanı UST
     place(img, k, y=1080)                         # tek kart: düz, ortalı, 440 px
     # iki kart yan yana: place(img, a, x=135, y=1080, w=380); place(img, b, x=565, y=1080, w=380)
     save(img, "story_1.jpg")
@@ -40,8 +41,9 @@ EMOJI = ImageFont.truetype("/usr/share/fonts/truetype/noto/NotoColorEmoji.ttf", 
 
 STYLES = {
     "w": dict(font=SERIF, bg=(255, 255, 255, 245), fg=(25, 25, 25)),
-    "bordo": dict(font=SERIFB, bg=(104, 14, 52, 245), fg=(255, 255, 255)),
+    "kalin": dict(font=SERIFB, bg=(255, 255, 255, 245), fg=(15, 15, 15)),
 }
+ZEMIN = (25, 39, 26)  # akademi görsellerinin koyu yeşili
 CHECK = "✓"
 
 
@@ -166,7 +168,7 @@ def box(img, text, y, style="w", size=42, maxw=900):
 
 
 def stack(img, items, y=UST, gap=6, size=42):
-    """Alt alta kutular. item: "metin" (beyaz) ya da ("metin", "bordo"[, boyut])."""
+    """Alt alta kutular. item: "metin" (beyaz) ya da ("metin", "kalin"[, boyut])."""
     for it in items:
         if isinstance(it, str):
             it = (it, "w", size)
@@ -185,6 +187,11 @@ def reklam(img):
     d.rectangle([x - 10, y - 6, x + w + 10, y + 40], fill=(255, 255, 255))
     d.text((x, y), t, font=font, fill=(20, 20, 20))
     d.line([(x, y + 33), (x + w, y + 33)], fill=(20, 20, 20), width=2)
+
+
+def zemin(renk=ZEMIN):
+    """Varsayılan arka plan: düz koyu yeşil."""
+    return Image.new("RGBA", (W, H), renk + (255,))
 
 
 def bg(path, fx=0.5, fy=0.5):

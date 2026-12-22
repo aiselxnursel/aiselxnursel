@@ -4,7 +4,7 @@ Story, caption, carousel ve reels metinleri bu rehbere göre yazılır.
 
 > **Çalışma kuralı:** Her yeni içerikte yazmaya başlamadan önce hangi yöntemle yazılacağı sorulur. Gelen malzemeye (sosyal kanıt, konu, hedef) göre 2-3 uygun model önerilir, birinin neden en iyisi olduğu kısaca açıklanır, onay gelince yazılır. İstisna: Kullanıcı yöntemin adını söylediyse (ör. "Bu Ne Cüret 3. gün") doğrudan yazılır.
 
-> **Yeni sohbette başlarken:** "Rehberi oku. Bugünün sosyal kanıtları bunlar, story yap." + 3-5 fotoğraf + ekran görüntüleri. Story görselleri depodaki `story_tasarim.py` ile üretilir (beyaz + bordo, yüz açık, düz küçük kartlar, iPhone emojisi, kart gizleme, #reklam). Fotoğraflar ve sosyal kanıtlar depoya kaydedilmez.
+> **Yeni sohbette başlarken:** "Rehberi oku. Bugünün sosyal kanıtları bunlar, story yap." + ekran görüntüleri (fotoğraf isteğe bağlı). Story görselleri depodaki `story_tasarim.py` ile üretilir (koyu yeşil düz zemin, beyaz kutuda siyah yazı, bordo yok, düz kartlar, iPhone emojisi, kart gizleme, #reklam). Fotoğraflar ve sosyal kanıtlar depoya kaydedilmez.
 
 > **Akademiyi anlatırken:** Müfredat `akademi-mufredat.md` dosyasında. İçeriklerde araç/program adları ve modüllerin içindeki bilgiler paylaşılmaz (ücretli üyelere özel). Pazarlamacı gözüyle anlatılır: ne sunuyoruz, ne öğretiyoruz/veriyoruz, kişi bununla ne yapacak. Detaya girmeden, kafa karıştırmadan.
 
@@ -31,14 +31,15 @@ Story, caption, carousel ve reels metinleri bu rehbere göre yazılır.
 **Emoji:** Az ve cümle sonunda. 🫠 😅 🤦🏻‍♀️ 🥲 😩 🥺 🤩 🚀 🌟 ✨
 
 **Story görsel düzeni**
-- Tüm seri tek fotoğraf; sadece kutuların yeri değişir.
-- **En fazla 2 renk:** Normal metin beyaz kutuda, tırnaklı (serif) yazı. Dikkat çekmesi istenen yazılar (açılış sorusu, vurgu, karar cümlesi, CTA) tek bir vurgu renginde: bordo kutuda kalın beyaz yazı. Pembe, siyah, kırmızı gibi üçüncü bir renk kullanılmaz.
+- **Zemin:** Akademi görselleriyle aynı koyu yeşil, düz renk (`zemin()`). Gökyüzü, laptop gibi ek arka plan görseli kullanılmaz; story'de yalnızca kullanıcının gönderdiği görseller yer alır. Kullanıcı arka plan için fotoğraf verirse tüm seri o tek fotoğrafla yapılır.
+- **Story sayısı:** Kullanıcı "tek story" dediyse metin bölünmez, hepsi tek story'ye yerleşir.
+- **Yazı:** Bütün yazılar beyaz kutuda siyah, tırnaklı (serif). Dikkat çekmesi istenen yazılar (açılış sorusu, vurgu, karar cümlesi, CTA) renkle değil, aynı beyaz kutuda **kalın** siyah yazıyla öne çıkar. **Bordo kullanılmaz**, başka renkli kutu da kullanılmaz.
 - `#reklam` küçük, beyaz kutulu, sağ altta.
 - **Sosyal kanıt kartları düz ve küçük:** Eğimsiz, ortalı, ~370-500 px genişlik. İki kart aynı story'deyse yan yana, aynı boyda.
 - **Emojiler iPhone emojisi** (Apple). Araç bunu otomatik yapar.
 - **Yazılar en üstten başlamaz:** Üstteki alan (~250 px) müzik çıkartması ve profil çubuğuna bırakılır, yoksa şarkı eklenince yazı okunmuyor. Üstte en fazla 3 kutu; gerekirse cümleler birleştirilir.
 - **Yüz her zaman açık kalır.** Yazılar yüzün üstünde (başın üstü), sosyal kanıt kartları ve uzun listeler yüzün altında (gövde hizası) durur.
-- Kapanış CTA: vurgu renginde kutu, "Tüm detaylar web sitemde ✨ Linke dokun". Story'ye link çıkartması eklenir:
+- Kapanış CTA: beyaz kutuda kalın siyah yazı, "Tüm detaylar web sitemde ✨ Linke dokun". Story'ye link çıkartması eklenir:
   `https://aiselxnursel.github.io/aiselxnursel/?utm_source=ig&utm_medium=story`
   (Instagram'dan kopyalanan linkteki `fbclid` kısmı atılır.)
 

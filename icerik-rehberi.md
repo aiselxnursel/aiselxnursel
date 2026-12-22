@@ -30,7 +30,15 @@ Story, caption, carousel ve reels metinleri bu rehbere göre yazılır.
 
 **Emoji:** Az ve cümle sonunda. 🫠 😅 🤦🏻‍♀️ 🥲 😩 🥺 🤩 🚀 🌟 ✨
 
-**Story görsel düzeni**
+**Başarı (sosyal kanıt) story'leri: genel kural**
+- **Arka plan:** Kullanıcının yüklediği fotoğraf, tam ekran. Yüz her zaman açık kalır.
+- **Kanıtlar:** Benzer olanlar gruplanır, her grup tek story. 2-3 kart köşelere dağıtılır (ör. biri üstte, ikisi altta), ortalı dizilmez.
+- **Metin:** Tek beyaz blok, ortalanmış siyah yazı, modern tırnaklı font (`blok()`, Noto Serif dar). Satır satır ayrı kutu, altın ya da bordo kutu yok.
+- **Dil:** Sıcak ve coşkulu, "siz" ve "arkadaşlar" ile. Önce kanıtlardaki ortak hayat anı (seyahat, uyku, çocuk…), sonra çıkarım, en sonda hayal ettiren bir cümle. 1-2 emoji (🤍 🚀). "Sistem" yerine düzen/yöntem; kazanç vaadi yok, rakam varsa kişinin kendi sözü olarak.
+- **#reklam:** Kartın altında beyaz, altı çizili, kutusuz (`reklam_beyaz()`).
+- Aşağıdaki düzen, fotoğraf verilmeyen ve akademi tanıtımı yapan diğer story'ler içindir. Gizlilik ve para birimi kuralları burada da geçerlidir.
+
+**Diğer story'lerin görsel düzeni**
 - **Zemin (genel kural):** Zemin rengi story'deki gönderiye uyar; renk ekran görüntüsünün kendisinden alınır (`gonderi_rengi()` + `zemin()`). Ör. Telegram görüntüsünde Telegram yeşili, akademi görsellerinde koyu yeşil. Gökyüzü, laptop gibi ek arka plan görseli kullanılmaz; story'de yalnızca kullanıcının gönderdiği görseller yer alır. Kullanıcı arka plan için fotoğraf verirse tüm seri o tek fotoğrafla yapılır.
 - **Story sayısı:** Kullanıcı "tek story" dediyse metin bölünmez, hepsi tek story'ye yerleşir.
 - **Yazı:** Bütün yazılar beyaz kutuda siyah, tırnaklı (serif). Dikkat çekmesi istenen yazılar (açılış sorusu, vurgu, karar cümlesi, CTA) renkle değil, aynı beyaz kutuda **kalın** siyah yazıyla öne çıkar. **Bordo kullanılmaz.** Tek istisna: story başına en fazla bir vurucu ifade (ör. “Aylık 200K”) altın sarısı kutuda kalın siyah yazılır (`"altin"`, 60 px civarı; dev boyutta değil).

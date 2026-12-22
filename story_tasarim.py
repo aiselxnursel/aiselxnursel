@@ -181,6 +181,52 @@ def stack(img, items, y=UST, gap=6, size=42):
     return y
 
 
+MODERN_URL = "https://raw.githubusercontent.com/google/fonts/main/ofl/notoserif/NotoSerif%5Bwdth%2Cwght%5D.ttf"
+MODERN = os.path.expanduser("~/.cache/story_emoji/NotoSerif.ttf")
+
+
+def modern(size, wght=400, wdth=91):
+    """Başarı story'lerinin yazı tipi (dar Noto Serif); inemezse Liberation Serif."""
+    if not os.path.exists(MODERN):
+        os.makedirs(os.path.dirname(MODERN), exist_ok=True)
+        subprocess.run(["curl", "-sfL", "-o", MODERN, MODERN_URL], timeout=120)
+    try:
+        f = ImageFont.truetype(MODERN, size)
+        f.set_variation_by_axes([wght, wdth] if f.get_variation_axes()[0]["maximum"] > 200 else [wdth, wght])
+        return f
+    except OSError:
+        return ImageFont.truetype(SERIF, size)
+
+
+def blok(img, text, y, x=None, w=800, size=40):
+    """Başarı story metni: tek beyaz blok, ortalı siyah yazı. Paragraflar \\n ile ayrılır.
+    x: bloğun sol kenarı (verilmezse ortalı). Alt y'yi döndürür."""
+    font, es = modern(size), int(size * 1.05)
+    text = re.sub(r" (?=[\U0001F000-\U0001FFFF☀-➿])", "\u00a0", text)
+    lines = [l for p in text.split("\n") for l in _wrap(p, font, w - 44, es)]
+    lh = int(size * 1.24)
+    x = (W - w) // 2 if x is None else x
+    h = lh * len(lines) + 34
+    d = ImageDraw.Draw(img)
+    d.rectangle([x, y, x + w, y + h], fill=(255, 255, 255))
+    for i, l in enumerate(lines):
+        cx, base = x + (w - _ww(l, font, es)) / 2, y + 17 + i * lh + int(size * 0.98)
+        for k, s in _clusters(l):
+            if k == "e":
+                img.alpha_composite(_emoji_img(s, es), (int(cx + 2), int(base - es * 0.86))); cx += es + 4
+            else:
+                d.text((cx, base), s, font=font, fill=(15, 15, 15), anchor="ls"); cx += font.getlength(s)
+    return y + h
+
+
+def reklam_beyaz(img, x, y, size=34):
+    """Kutusuz, altı çizili beyaz #reklam."""
+    f = modern(size)
+    d = ImageDraw.Draw(img)
+    d.text((x, y), "#reklam", font=f, fill="white", anchor="ls")
+    d.line([(x, y + 9), (x + f.getlength("#reklam"), y + 9)], fill="white", width=2)
+
+
 def reklam(img):
     font = ImageFont.truetype(SERIF, 30)
     t = "#reklam"

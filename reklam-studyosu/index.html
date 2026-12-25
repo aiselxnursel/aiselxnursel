@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Reklam Stüdyosu</title>
+<meta name="claude:search" content="Türkçe kullanılan reklam kreatifi stüdyosu. Kişi reklamın alanını, ülkeyi ve dili seçer, videosunu yükler; Claude pazarı araştırır ve üç farklı hook, kurgu ve caption önerir. Onaylanan videolar tarayıcıda kurgulanıp indirilir. Yeşil ve krem renkli, telefon önizlemeli. Meta Ads creative generator, UGC ad maker, 7 languages.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@800&family=Figtree:wght@400;500;600;700&family=Montserrat:wght@800&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0f1c17);--soft:light-dark(#f6f2ea,#162a22);--ink:light-dark(#2b211d,#f3efe6);--mut:light-dark(#665a52,#b3bdb2);--line:light-dark(#d3c9bb,#345044);--green:#19382d;--btn:light-dark(#19382d,#cfe0ab);--btnink:light-dark(#fff,#12271f);--sage:#cfe0ab;--warn:light-dark(#a3321c,#ffab94)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Georgia,'Times New Roman',serif;font-weight:400;line-height:1.08;margin:0;text-wrap:balance}
+h1{font-size:clamp(34px,4.6vw,52px)}h2{font-size:clamp(28px,3.4vw,40px)}h3{font-size:22px}
+p{margin:0;max-width:68ch}a{color:inherit;text-underline-offset:3px}
+.band{padding:clamp(32px,4.5vw,64px) max(5vw,16px)}.in{max-width:1240px;margin:auto}
+.top{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr)}
+.brief{padding:clamp(28px,4vw,56px) max(5vw,16px);display:grid;gap:34px;align-content:start}
+.stage{background:var(--green);color:#fff;padding:clamp(28px,4vw,56px) 24px}
+.stick{position:sticky;top:32px;display:grid;grid-template-columns:minmax(0,1fr);gap:18px;justify-items:center;text-align:center}
+.phone{width:min(290px,100%);aspect-ratio:9/16;border-radius:34px;border:9px solid #0c1d17;overflow:hidden;position:relative;background:#a9bd86;box-shadow:0 24px 50px #0006}
+.phone svg,.phone img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.phone b{position:absolute;top:15%;left:7%;right:7%;background:#fff;color:#19382d;padding:10px 12px;border-radius:10px;font:800 19px/1.25 Montserrat,Cairo,sans-serif}
+.phone span{position:absolute;bottom:17%;left:50%;translate:-50%;background:#19382d;color:#fff;padding:8px 16px;border-radius:99px;font:800 13px/1.3 Montserrat,Cairo,sans-serif;white-space:nowrap}
+fieldset{border:0;padding:0;margin:0;display:grid;gap:14px}legend{font:400 23px/1.2 Georgia,serif;padding:0;margin-bottom:12px}
+.opts{display:flex;flex-wrap:wrap;gap:8px}.types{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+button,.file{font:600 16px/1.3 Figtree,system-ui,sans-serif;min-height:44px;padding:10px 16px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+button:hover,.file:hover{border-color:var(--ink)}button[aria-pressed=true]{background:var(--btn);color:var(--btnink);border-color:var(--btn)}
+button:disabled{opacity:.5;cursor:default}
+.types button{text-align:start;padding:14px 16px}.types small{display:block;font-weight:400;font-size:14px;opacity:.85;margin-top:3px}.types .main{grid-column:1/-1;font-size:19px;padding:18px}
+.go{background:var(--btn);color:var(--btnink);border-color:var(--btn)}.go.big{font-size:19px;min-height:58px;padding-inline:28px}
+:focus-visible{outline:3px solid #6f9b3d;outline-offset:2px}
+label{display:grid;gap:5px;font-weight:600;font-size:15px}label.c{display:flex;gap:10px;align-items:center;min-height:44px;font-weight:500}
+input,textarea,select{font:16px/1.45 Figtree,system-ui,sans-serif;color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:10px;padding:10px 12px;width:100%;min-height:44px}
+input[type=checkbox]{width:22px;min-height:22px;height:22px;flex:none;accent-color:#19382d}input[type=color]{padding:4px}textarea{resize:vertical}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.file{display:block;text-align:center;padding:26px 16px;border-style:dashed;background:var(--soft)}.file:focus-within{outline:3px solid #6f9b3d}.file input{position:absolute;opacity:0;width:1px;height:1px;min-height:0}
+.hint{color:var(--mut);font-size:15px}.err{color:var(--warn);font-weight:600}
+.vids{display:flex;flex-wrap:wrap;gap:10px}.vids div{display:flex;gap:10px;align-items:center;background:var(--soft);border-radius:10px;padding:6px 6px 6px 14px;font-size:15px}.vids span{overflow-wrap:anywhere}
+.work{background:var(--sage);color:#19382d}.work .in{display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between}.work p{font-size:19px;font-weight:600}.work button{background:#fff;color:#19382d;border-color:#19382d}
+.soft{background:var(--soft)}.res{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:30px 48px;margin-top:26px}.res ul{margin:10px 0 0;padding-inline-start:20px;display:grid;gap:8px}.lead{font-size:19px;margin-top:14px}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:36px 28px;margin-top:28px;align-items:start}
+.card{display:grid;gap:16px}.card canvas{width:100%;max-height:640px;object-fit:contain;background:#0c1d17;border-radius:16px;display:block}
+.card dl{margin:0;display:grid;gap:14px}.card dt{font-weight:700;font-size:15px}.card dd{margin:3px 0 0;white-space:pre-line;overflow-wrap:anywhere}
+.tr{display:block;margin-top:6px;background:var(--soft);padding:8px 11px;border-radius:8px;font-size:15px;white-space:pre-line;direction:ltr;text-align:start}.tr::before{content:"Türkçesi: ";font-weight:700}
+.risk{padding:10px 13px;border-radius:10px;background:#e4eed0;color:#19382d;font-size:15px}.risk.orta{background:#ffe7ad;color:#3d2b00}.risk.yuksek{background:#ffd3c8;color:#5c1200}
+.row{display:flex;flex-wrap:wrap;gap:8px}.row>*{flex:1 1 auto}details summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:center}
+progress{width:100%;height:10px;accent-color:#6f9b3d}
+.dark{background:var(--green);color:#fff}.dark .res{gap:26px 48px}.dark p{margin-top:8px}.dark h3{color:var(--sage)}
+#vault{position:fixed;left:0;bottom:0;width:2px;height:2px;overflow:hidden;opacity:.01;pointer-events:none}
+@media(max-width:900px){.cards{grid-template-columns:minmax(0,1fr);max-width:520px;margin-inline:auto}}
+@media(max-width:680px){.top,.res{grid-template-columns:minmax(0,1fr)}.stage{order:-1;padding-block:22px}.phone{width:150px;border-width:6px;border-radius:22px}.phone b{font-size:11px;padding:6px 8px}.phone span{font-size:9px;padding:5px 9px}.stick{position:static;gap:10px}}
+@media(max-width:480px){.types,.two,.three{grid-template-columns:minmax(0,1fr)}}
+</style></head><body>
+<main>
+<section class="top">
+ <form class="brief" id="brief">
+  <header><h1>Bugün hangi reklamı hazırlıyoruz?</h1><p style="margin-top:12px">Sen Türkçe anlat, videonu ver. Pazarı araştırıp o ülkenin dilinde üç farklı reklam hazırlayayım.</p></header>
+  <p class="err" id="noclaude" hidden>Bu sayfa şu anda Claude’a ulaşamıyor. Claude hesabınla giriş yapıp sayfayı claude.ai içinde aç. Formu doldurabilirsin, ama üretim çalışmaz.</p>
+  <fieldset><legend>Bu reklam ne için?</legend><div class="types" id="types"></div></fieldset>
+  <fieldset><legend>Hangi dilde ve ülkede çıkacak?</legend><div class="opts" id="langs"></div><div class="opts" id="countries"></div></fieldset>
+  <fieldset><legend>Biraz detay ver</legend><div id="fields" style="display:grid;gap:14px"></div></fieldset>
+  <fieldset><legend>Videonu ekle</legend>
+   <label class="file" id="drop"><input type="file" id="file" accept="video/*" multiple>Video seç veya buraya bırak<br><span class="hint">1 video: üç farklı kurgu. 3 video: her birine bir kreatif. Video bilgisayarından veya telefonundan çıkmaz, Claude yalnızca küçük karelerini görür.</span></label>
+   <div class="vids" id="vids"></div><p class="err" id="viderr" role="alert"></p>
+   <label for="wish">Nasıl bir reklam istiyorsun?<textarea id="wish" data-k="wish" rows="3" placeholder="Örneğin: Samimi olsun, evden çalışan kadınlara seslensin, ilk saniyede merak uyandırsın."></textarea></label>
+   <label for="sound">Videonun sesi<select id="sound" data-k="sound"><option value="keep">Konuşma var, sesi koru</option><option value="music">Konuşma yok, sesi koru</option><option value="mute">Sesi kapat</option></select></label>
+   <label for="said" id="saidbox">Videoda ne söyleniyor?<textarea id="said" data-k="said" rows="3" placeholder="Sırasıyla yaz. Biliyorsan saniyesini de ekle: 0:00 Merhaba… 0:04 Ben de…"></textarea><span class="hint" style="font-weight:400">Çevrilmiş altyazı bundan hazırlanır. Saniye yazarsan altyazı konuşmaya daha iyi oturur.</span></label>
+   <div class="three">
+    <label for="dur">Süre<select id="dur" data-k="dur"><option value="15">15 saniye</option><option value="20">20 saniye</option><option value="30">30 saniye</option><option value="60">60 saniyeye kadar</option></select></label>
+    <label for="fmt">Boyut<select id="fmt" data-k="fmt"><option value="9:16">Reels ve Story (9:16)</option><option value="4:5">Akış (4:5)</option><option value="1:1">Kare (1:1)</option></select></label>
+    <label for="color">Marka rengi<input type="color" id="color" data-k="color"></label></div>
+   <label class="c" for="ai"><input type="checkbox" id="ai" data-k="ai">Videoda yapay zekâ ile üretilmiş kişi veya görüntü var</label>
+  </fieldset>
+  <div style="display:grid;gap:10px"><button class="go big" id="make">3 kreatifi hazırla</button><p class="err" id="err" role="alert"></p><p class="hint">Araştırma ve metinler kendi Claude kullanımından harcanır. İlk seferde Claude izin ister. Şifre veya özel müşteri bilgisi yazma.</p></div>
+  <div id="old" hidden><details><summary>Önceki çalışmalarım</summary><div class="opts" id="oldlist"></div></details></div>
+ </form>
+ <aside class="stage"><div class="stick"><div class="phone" id="phone"><svg viewBox="0 0 270 480" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Kameraya konuşan içerik üreticisi çizimi"><path fill="#b7c994" d="M0 0h270v480H0z"/><path fill="#dbe6bf" d="M168 0h102v210H168z"/><path fill="#c8d7a6" d="M214 0h8v210h-8zM168 100h102v8H168z"/><path fill="#5d7f3f" d="M18 330c-24-60-10-96 6-120 14 34 20 70 8 120zM34 330c0-50 18-78 40-92 2 40-10 74-28 92z"/><path fill="#a65f3e" d="M8 322h56l-8 52H16z"/><path fill="#874a2f" d="M40 322h24l-8 52H40z"/><path fill="#3a2620" d="M88 246c-4-70 24-96 54-96s60 26 56 98c-2 42 10 66 16 90H74c10-26 16-50 14-92z"/><path fill="#f3efe6" d="M54 480c0-92 32-128 88-128s92 36 92 128z"/><path fill="#d9d0bf" d="M176 360c36 14 58 50 58 120h-44c4-50 0-90-14-120z"/><path fill="#c98a68" d="M124 310h38v44c-10 14-28 14-38 0z"/><path fill="#e0a681" d="M106 240c0-42 14-58 36-58s38 16 38 58c0 44-18 76-38 76s-36-32-36-76z"/><path fill="#3a2620" d="M102 246c4-40 22-52 44-58 16 8 30 22 36 56 6-50-10-78-40-78s-46 30-40 80z"/><path d="M120 246q7-5 14 0M152 246q7-5 14 0M130 284q13 12 26 0" fill="none" stroke="#3a2620" stroke-width="3" stroke-linecap="round"/><path fill="#6d8f4b" d="M0 440h270v40H0z"/></svg><b id="demoHook"></b><span id="demoCta"></span></div><p id="demoTr" style="max-width:32ch"></p><p style="font-size:14px;opacity:.8">Örnek görünüm. Seçtiğin dile göre değişir.</p></div></aside>
+</section>
+<section class="band work" id="work" hidden aria-live="polite"><div class="in"><p id="workt"></p><button type="button" id="stop">Durdur</button></div></section>
+<section class="band soft" id="research" hidden><div class="in"><h2 id="rh"></h2><p class="lead" id="rsum"></p><div class="res" id="rbody"></div></div></section>
+<section class="band" id="out" hidden><div class="in"><h2>Üç kreatifin hazır, onayını bekliyor</h2><p style="margin-top:12px">Türkçe açıklamaları oku. Beğendiğini onayla, beğenmediğinde ne değişsin istediğini Türkçe yaz.</p><p class="err" id="needvid" hidden style="margin-top:12px">Önizleme ve kurgu için videonu yukarıdan yeniden seç. Videolar kaydedilmez.</p>
+ <div class="cards" id="cards"></div>
+ <div style="margin-top:36px;display:grid;gap:10px;justify-items:start"><button class="go big" id="render">Onayladıklarımı kurgula</button><p class="hint">Kurgu, video süresi kadar sürer. O sırada bu sekmeyi açık ve önde tut.</p><p class="err" id="rerr" role="alert"></p></div></div></section>
+<section class="band dark"><div class="in"><h2>Her kreatifte dikkat edilenler</h2><div class="res">
+ <div><h3>Kazanç vaadi yok</h3><p>“Ayda şu kadar kazan”, “emeksiz gelir” gibi sözler yazılmaz. <a href="https://transparency.meta.com/policies/ad-standards/deceptive-content/unrealistic-outcomes">Meta’nın gerçekçi olmayan sonuç kuralı</a></p></div>
+ <div><h3>Kişinin özel durumuna dokunulmaz</h3><p>“Borçlu musun?”, “İşsiz misin?” gibi izleyicinin durumunu bildiğini ima eden cümlelerden kaçınılır. <a href="https://transparency.meta.com/policies/ad-standards/">Meta reklam standartları</a></p></div>
+ <div><h3>Ülkenin yasası ayrıca bakılır</h3><p>Örneğin Almanya’da bazı online eğitimler ZFU izni gerektirir. <a href="https://www.ihk.de/darmstadt/servicemarken/news/service/fernunterrichtsschutzgesetz-6999484">IHK açıklaması</a></p></div>
+ <div><h3>Yapay zekâ gizlenmez</h3><p>Yapay zekâ ile üretilmiş gerçekçi kişiler için Meta etiket gösterebilir. <a href="https://www.meta.com/help/artificial-intelligence/355108217670024/">Meta’nın etiket açıklaması</a></p></div>
+ </div><p style="margin-top:28px">Bu kontroller riski azaltır, onay garantisi vermez ve avukat görüşünün yerini tutmaz. Son kararı Meta verir.</p></div></section>
+</main><div id="vault" aria-hidden="true"></div>
+<script>{
+const $=i=>document.getElementById(i),E=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const TYPES={academy:['UGC & AI Collaby Academy','Eğitim bilgileri hazır, istersen değiştir'],course:['Başka bir eğitim','Kurs, atölye, topluluk'],brand:['Marka veya ürün','Ürün tanıtımı, UGC içerik'],service:['Hizmet','Danışmanlık, ajans, randevu']};
+const LAB={academy:['Eğitimde neler var?','Kime ulaşmak istiyorsun?','Fiyat','İzleyen ne yapsın?'],course:['Eğitimin adı ne, içinde neler var?','Kimler için?','Fiyat veya kampanya','İzleyen ne yapsın? (link, mesaj…)'],brand:['Marka ve ürün ne, özelliği ne?','Kimler alır?','Fiyat veya kampanya','İzleyen ne yapsın? (link, mesaj…)'],service:['Hangi hizmeti sunuyorsun?','Kimler için?','Fiyat veya teklif','İzleyen ne yapsın? (link, mesaj…)']};
+const LANGS={tr:['Türkçe',['Türkiye'],'Telefonunla içerik üretmeyi öğrenmek ister misin?','Detaylara bak','Telefonunla içerik üretmeyi öğrenmek ister misin?'],
+de:['Almanca',['Almanya','Avusturya','İsviçre'],'So entsteht ein Werbevideo mit KI','Mehr erfahren','Yapay zekâ ile bir reklam videosu böyle hazırlanıyor.'],
+en:['İngilizce',['ABD','Birleşik Krallık','Kanada','Avustralya','İrlanda'],'What goes into a UGC video?','Learn more','Bir UGC videosunun içinde neler var?'],
+ar:['Arapça',['Suudi Arabistan','Birleşik Arap Emirlikleri','Katar','Kuveyt','Mısır','Fas'],'كيف يُصنع إعلان بالذكاء الاصطناعي؟','اعرف المزيد','Yapay zekâ ile reklam nasıl yapılır?'],
+es:['İspanyolca',['İspanya','Meksika','Kolombiya','Arjantin','Şili'],'Así se crea un anuncio con IA','Más información','Yapay zekâ ile bir reklam böyle hazırlanıyor.'],
+fr:['Fransızca',['Fransa','Belçika','İsviçre','Kanada'],'Voici comment créer une pub avec l’IA','En savoir plus','Yapay zekâ ile reklam işte böyle hazırlanıyor.'],
+nl:['Hollandaca',['Hollanda','Belçika'],'Zo maak je een advertentie met AI','Meer informatie','Yapay zekâ ile reklam böyle yapılıyor.']};
+const LAW={'Almanya':'FernUSG/ZFU izni (online eğitim, BGH III ZR 109/24), UWG, reklam işaretleme (Anzeige/Werbung), Impressum','Avusturya':'UWG, reklam işaretleme','İsviçre':'UWG, fiyat gösterimi','Fransa':'Loi 2023-451 (ticari etki), eğitim/CPF reklam kısıtları, loi Toubon (Fransızca zorunluluğu)','İspanya':'Ley General de Publicidad, influencer düzenlemesi','Hollanda':'Reclamecode Social Media, ACM kuralları','Belçika':'FOD Economie/SPF Economie reklam işaretleme kuralları','Birleşik Krallık':'ASA/CAP Code, kazanç iddiaları, #ad','ABD':'FTC kazanç iddiaları ve endorsement rehberi','Suudi Arabistan':'Mawthooq reklam lisansı, içerik/kültür kuralları','Birleşik Arap Emirlikleri':'UAE Media Council reklamveren izni, içerik kuralları','Türkiye':'Ticari Reklam Yönetmeliği, sosyal medya etkileyicileri kılavuzu (Reklam Kurulu)'};
+const ACA={ne:'UGC & AI Collaby Academy: UGC içerik üretimi, yapay zekâ ile görsel ve video, AI avatar, senaryo yazımı, CapCut kurgu, otomasyon, dijital ürün satışı ve Meta reklamları. Eğitim Skool üzerinden online. Üyeler portföyünü MatchAI platformuna yükleyebilir. Reklamı akademinin partneri veriyor. Gelir veya iş birliği garantisi yoktur.',kim:'UGC ve yapay zekâ ile içerik üretmeyi öğrenmek isteyenler; yeni başlayanlar da olabilir',fiyat:'333 Euro',eylem:'Bağlantıdan programı incelesin'};
+const KEY='reklam-studyosu-1',OLD=KEY+'-gecmis';
+const read=k=>{try{return JSON.parse(localStorage.getItem(k))}catch{return null}},write=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch{}};
+const blank=()=>({type:'academy',lang:'de',country:'Almanya',f:{academy:{...ACA},course:{},brand:{},service:{}},wish:'',sound:'keep',said:'',dur:'20',fmt:'9:16',color:'#19382d',ai:false,research:null,cre:null});
+let S=blank(),V=[],R=[],sample=null,dl=null,ctl=null,busy=false,ac=null;
+const save=()=>{write(KEY,S);self.claude?.hot?.snapshot?.(()=>S)};
+const press=(o,v)=>Object.keys(o).map(k=>`<button type="button" data-v="${E(k)}" aria-pressed="${k===v}">${o[k]}</button>`).join('');
+function form(){
+ $('types').innerHTML=Object.keys(TYPES).map(k=>`<button type="button" class="${k==='academy'?'main':''}" data-v="${k}" aria-pressed="${k===S.type}">${E(TYPES[k][0])}<small>${E(TYPES[k][1])}</small></button>`).join('');
+ $('langs').innerHTML=press(Object.fromEntries(Object.entries(LANGS).map(([k,v])=>[k,v[0]])),S.lang);
+ $('countries').innerHTML=press(Object.fromEntries(LANGS[S.lang][1].map(c=>[c,c])),S.country);
+ const f=S.f[S.type],l=LAB[S.type];
+ $('fields').innerHTML=`<label for="f-ne">${E(l[0])}<textarea id="f-ne" data-f="ne" rows="4">${E(f.ne)}</textarea></label><label for="f-kim">${E(l[1])}<textarea id="f-kim" data-f="kim" rows="2">${E(f.kim)}</textarea></label><div class="two"><label for="f-fiyat">${E(l[2])}<input id="f-fiyat" data-f="fiyat" value="${E(f.fiyat)}"></label><label for="f-eylem">${E(l[3])}<input id="f-eylem" data-f="eylem" value="${E(f.eylem)}"></label></div>`;
+ document.querySelectorAll('[data-k]').forEach(e=>e.type==='checkbox'?e.checked=S[e.dataset.k]:e.value=S[e.dataset.k]);
+ $('saidbox').hidden=S.sound!=='keep';demo();
+}
+function demo(){const l=LANGS[S.lang];$('demoHook').textContent=l[2];$('demoHook').dir=S.lang==='ar'?'rtl':'ltr';$('demoCta').textContent=l[3];$('demoTr').textContent='Türkçesi: '+l[4]}
+$('types').onclick=e=>{const b=e.target.closest('button');if(b){S.type=b.dataset.v;save();form()}};
+$('langs').onclick=e=>{const b=e.target.closest('button');if(b){S.lang=b.dataset.v;S.country=LANGS[S.lang][1][0];save();form()}};
+$('countries').onclick=e=>{const b=e.target.closest('button');if(b){S.country=b.dataset.v;save();form()}};
+$('brief').addEventListener('input',e=>{const t=e.target,d=t.dataset;if(d.f)S.f[S.type][d.f]=t.value;else if(d.k){S[d.k]=t.type==='checkbox'?t.checked:t.value;if(d.k==='sound')$('saidbox').hidden=S.sound!=='keep';if(['fmt','color','sound'].includes(d.k)&&S.cre){R.forEach(r=>r&&(r.blob=null));document.querySelectorAll('[data-a=save]').forEach(b=>b.hidden=true);if(!busy)stills()}}else return;save()});
+
+/* video okuma */
+const once=(v,ev,ms=8000)=>new Promise((ok,no)=>{const t=setTimeout(()=>{v.removeEventListener(ev,f);no(Error(ev))},ms),f=()=>{clearTimeout(t);ok()};v.addEventListener(ev,f,{once:true})});
+const seek=async(v,t)=>{if(Math.abs(v.currentTime-t)<.02&&v.readyState>1)return;const p=once(v,'seeked');v.currentTime=t;await p};
+const mk=url=>{const v=document.createElement('video');v.playsInline=true;v.preload='auto';v.muted=true;v.src=url;$('vault').append(v);return v};
+async function load(files){
+ $('viderr').textContent='';
+ for(const file of files){
+  if(V.length>=3){$('viderr').textContent='En fazla 3 video ekleyebilirsin.';break}
+  const url=URL.createObjectURL(file),v=mk(url);
+  try{
+   if(v.readyState<1)await once(v,'loadedmetadata',15000);
+   if(!isFinite(v.duration)){const p=once(v,'durationchange');v.currentTime=1e7;await p;await seek(v,0)}
+   const d=v.duration,w=v.videoWidth,h=v.videoHeight;if(!w||!isFinite(d))throw 0;
+   const n=8,cw=240,ch=Math.round(cw*h/w),c=document.createElement('canvas');c.width=cw*4;c.height=ch*2;const x=c.getContext('2d');let thumb;
+   for(let i=0;i<n;i++){const t=d*(i+.5)/n;await seek(v,t);x.drawImage(v,i%4*cw,(i>>2)*ch,cw,ch);if(i===1){const k=document.createElement('canvas');k.width=360;k.height=Math.round(360*h/w);k.getContext('2d').drawImage(v,0,0,k.width,k.height);thumb=k.toDataURL('image/jpeg',.8)}
+    x.fillStyle='#000';x.fillRect(i%4*cw,(i>>2)*ch,70,26);x.fillStyle='#fff';x.font='bold 18px sans-serif';x.fillText(t.toFixed(1)+'s',i%4*cw+6,(i>>2)*ch+19)}
+   V.push({url,name:file.name,d,w,h,thumb,sheet:await new Promise(r=>c.toBlob(r,'image/jpeg',.82))});
+  }catch{URL.revokeObjectURL(url);$('viderr').textContent=`“${file.name}” açılamadı. MP4 olarak kaydedip yeniden dene.`}
+  v.remove();
+ }
+ vids();
+}
+function vids(){
+ $('vids').innerHTML=V.map((v,i)=>`<div><span>${E(v.name)} (${Math.round(v.d)} sn)</span><button type="button" data-i="${i}" aria-label="${E(v.name)} videosunu kaldır">Kaldır</button></div>`).join('');
+ const im=$('phone').querySelector('img');if(V[0]){const g=im||document.createElement('img');g.alt='Yüklediğin videodan bir kare';g.src=V[0].thumb;if(!im)$('phone').insertBefore(g,$('demoHook'))}else im?.remove();
+ if(S.cre)cards();
+}
+$('file').onchange=e=>{const f=[...e.target.files];e.target.value='';load(f)};
+$('vids').onclick=e=>{const b=e.target.closest('button');if(b&&!busy){URL.revokeObjectURL(V.splice(+b.dataset.i,1)[0].url);vids()}};
+$('drop').ondragover=e=>e.preventDefault();$('drop').ondrop=e=>{e.preventDefault();load([...e.dataTransfer.files].filter(f=>f.type.startsWith('video/')))};
+
+/* Claude */
+const G=()=>S.gen||S;
+const MSG={not_granted:'Claude kullanımına izin verilmedi. Sayfayı yenileyip izin verirsen devam ederiz.',sampling_disabled:'Bu hesapta Claude kullanılamıyor.',rate_limited:'Claude kullanım sınırına ulaşıldı. Biraz bekleyip yeniden dene.',session_expired:'Oturumun kapanmış. Claude’a yeniden giriş yap.',refused:'Claude bu isteği hazırlamadı. Metni değiştirip yeniden dene.',invalid_json:'Cevap yarım kaldı. Yeniden dene.',image_rejected:'Video kareleri okunamadı. Başka bir video dene.'};
+const say=e=>e?.code==='cancelled'?'':MSG[e?.code]||'Bir bağlantı sorunu oldu. Yeniden dene.';
+const RULES=`META KURALLARI (kesin):
+- Gelir, kazanç, hızlı/kolay sonuç, "emeksiz", "garantili" vaadi yok; rakamlı kazanç yok. Eğitimde beceri, müfredat ve format anlatılır.
+- İzleyicinin kişisel durumunu bildiğini ima etme (maddi durum, işsizlik, sağlık, din, etnik köken, yaş, cinsiyet). "Sen de borçlu musun?" yasak tarzdır.
+- Uydurma yorum, öğrenci sayısı, istatistik, kıtlık veya indirim yok; yalnızca verilen bilgileri kullan.
+- Önce/sonra, sansasyon, sahte arayüz ve yanıltıcı "ücretsiz" yok. Meta, Instagram veya markaların onayladığı ima edilmez.
+- Partnerlik varsa gizleme. Yapay zekâ kişi varsa gerçek müşteri gibi sunma.`;
+const brief=()=>{const f=S.f[G().type];return `Alan: ${TYPES[G().type][0]}\nÜlke: ${G().country}\nReklam dili: ${LANGS[G().lang][0]}\nTeklif: ${f.ne||''}\nHedef kişiler: ${f.kim||'belirtilmedi'}\nFiyat: ${f.fiyat||'belirtilmedi'}\nİstenen eylem: ${f.eylem||'belirtilmedi'}`};
+const SHAPE=`{"aci":"reklamın fikri, Türkçe, en çok 6 kelime","video":0,"hook":{"text":"","tr":""},"segments":[{"start":0,"end":5}],"overlays":[{"from":3,"to":6,"text":"","tr":""}],"cta":{"text":"en çok 4 kelime","tr":""},"headline":{"text":"en çok 40 karakter","tr":""},"caption":{"text":"","tr":""},"neden":"bu pazarda neden işe yarayabilir, Türkçe 1-2 cümle","risk":"dusuk|orta|yuksek","riskNotu":"Meta ve ülke yasası açısından Türkçe not"}`;
+const task=()=>`Videolar (sıra no, süre): ${V.map((v,i)=>`${i}: ${v.d.toFixed(1)} sn`).join('; ')||'yok'}. Ekteki görseller sırasıyla bu videoların kareleridir; her karede saniyesi yazar.
+Hedef süre: en çok ${S.dur} sn. Ses: ${S.sound==='keep'?'konuşma var ve korunacak. Cümle ortasından kesme; genelde tek, kesintisiz bölüm kullan. overlays konuşmanın hedef dildeki altyazısıdır.':S.sound==='music'?'konuşma yok, ortam sesi korunacak.':'sessiz; hikâyeyi overlays anlatır.'}
+Videoda söylenenler: ${S.said&&S.sound==='keep'?S.said:'bilinmiyor; konuşma içeriğini uydurma'}
+Yapay zekâ kişi/görüntü: ${S.ai?'VAR, caption içinde kısa ve doğal biçimde belirt':'belirtilmedi'}
+Kullanıcının isteği: ${S.wish||'özel istek yok'}
+Teknik: segments kaynak videodaki saniyelerdir, sırayla birleştirilir. overlays zamanları birleşmiş videonun saniyesidir. Hook 0-3. saniyede ekrandadır, en çok 9 kelime; overlays 3. saniyeden sonra başlar, her biri en çok 9 kelime, üst üste binmez; son 3 saniyede cta görünür. Metinlerde emoji kullanma (caption'da en çok 2).
+"text" alanları ${LANGS[G().lang][0]} ve ${G().country} için yerel, doğal ifade; çeviri kokmasın. Bütün "tr" alanları sadık Türkçe çeviri, diğer açıklamalar sade Türkçe.`;
+const busyOn=t=>{busy=true;$('work').hidden=false;$('workt').textContent=t;$('make').disabled=$('render').disabled=true},busyOff=()=>{busy=false;$('work').hidden=true;$('make').disabled=$('render').disabled=false};
+$('stop').onclick=()=>ctl?.abort();
+const arr=a=>Array.isArray(a)?a:[],num=(x,d)=>isFinite(+x)&&x!==null?+x:d,pair=p=>({text:String(p?.text??''),tr:String(p?.tr??'')});
+function clean(c,i){
+ let vi=V.length===3?i:Math.min(Math.max(0,num(c.video,0)|0),Math.max(0,V.length-1));const D=V[vi]?.d||60,max=Math.min(+S.dur,60);let tot=0,seg=[];
+ for(const s of arr(c.segments)){const a=Math.max(0,num(s.start,0)),b=Math.min(D,num(s.end,0),a+max-tot);if(b-a>=.5){seg.push({start:a,end:b});tot+=b-a}if(max-tot<.5)break}
+ if(!seg.length){seg=[{start:0,end:Math.min(D,max)}];tot=seg[0].end}
+ return{aci:String(c.aci??''),video:vi,hook:pair(c.hook),segments:seg,total:tot,overlays:arr(c.overlays).map(o=>({from:Math.max(3,num(o.from,3)),to:Math.min(tot-3,num(o.to,0)),...pair(o)})).filter(o=>o.text&&o.to-o.from>.4),cta:pair(c.cta),headline:pair(c.headline),caption:pair(c.caption),neden:String(c.neden??''),risk:['dusuk','orta','yuksek'].includes(c.risk)?c.risk:'orta',riskNotu:String(c.riskNotu??''),ok:false};
+}
+const opts=async x=>{const l=await sample.limits().catch(()=>({}));const im=V.map(v=>v.sheet).slice(0,l.images?.maxCount||0);return{signal:ctl.signal,cache:false,...(im.length?{images:im}:{}),...x}};
+$('brief').onsubmit=async e=>{
+ e.preventDefault();if(busy)return;$('err').textContent='';
+ if(!sample){$('err').textContent='Üretim için sayfayı Claude içinde aç.';$('noclaude').hidden=false;return}
+ if(!(S.f[S.type].ne||'').trim()){$('err').textContent='Önce neyin reklamını yaptığını yaz.';$('f-ne').focus();return}
+ if(!V.length){$('err').textContent='Önce en az bir video ekle.';return}
+ const prev=S.gen;S.gen={lang:S.lang,country:S.country,type:S.type};ctl=new AbortController();busyOn(`${G().country} pazarı araştırılıyor. Birkaç dakika sürebilir.`);$('work').scrollIntoView({block:'center'});
+ try{
+  const lim=await sample.limits().catch(()=>({})),web=!!lim.webSearch;
+  const r=await sample.json(`Sen ${G().country} pazarını bilen bir Meta reklam stratejistisin. ${web?'Web araması yaparak':'Bildiklerinle'} şu teklif için pazar araştırması yap.\n${brief()}\n\nAraştır: hedef kitlenin zihniyeti, itirazları, dili; bu alandaki rakip reklamların yaklaşımı; güncel yasal kurallar${LAW[G().country]?' (özellikle doğrula: '+LAW[G().country]+')':''}; Meta kuralları. Emin olmadığını "doğrulanmalı" diye yaz. Kesin olmayan sayı verme.\nHer şeyi sade Türkçe yaz, her madde en çok 2 cümle. Yalnızca JSON döndür:\n{"ozet":"en önemli sonuç, 2 cümle","kitle":["2-4 madde"],"zihniyet":["2-4 madde"],"rakip":["2-3 madde"],"hukuk":["2-4 madde"],"kaynaklar":[{"title":"","url":"https://..."}]}`,{signal:ctl.signal,...(web?{webSearch:true}:{}),cache:{gcTime:864e5}});
+  S.research={ulke:G().country,web,ozet:String(r?.ozet??''),kaynaklar:arr(r?.kaynaklar).slice(0,8).map(k=>({title:String(k?.title??''),url:String(k?.url??'')})),...Object.fromEntries(['kitle','zihniyet','rakip','hukuk'].map(k=>[k,arr(r?.[k]).map(String)]))};
+  research();$('workt').textContent='Videon inceleniyor, üç kreatif yazılıyor.';
+  const c=await sample.json(`Sen ${G().country} için çalışan kıdemli bir reklam yazarı ve video kurgucususun.\n${brief()}\n\nPAZAR ARAŞTIRMASI:\n${JSON.stringify({...S.research,kaynaklar:undefined})}\n\n${RULES}\n\n${task()}\n\nBirbirinden gerçekten farklı 3 kreatif üret: farklı fikir, farklı hook, farklı kurgu (mümkünse farklı açılış sahnesi) ve farklı caption.${V.length===3?' Her kreatif sırasıyla 0, 1, 2 numaralı videoyu kullanır.':''} Yayımlamadan önce her metni kurallara göre denetle ve düzelt. Yalnızca 3 öğeli JSON dizisi döndür, öğe biçimi:\n${SHAPE}`,await opts());
+  if(arr(c).length<3)throw{code:'invalid_json'};
+  freeAll();S.cre=c.slice(0,3).map(clean);S.id=Date.now();save();keep();cards();$('out').scrollIntoView();
+ }catch(x){S.gen=prev;$('err').textContent=say(x);if(say(x))$('err').scrollIntoView({block:'center'})}finally{busyOff()}
+};
+async function revise(i,want){
+ if(busy||!sample||!want.trim())return;ctl=new AbortController();busyOn('Kreatif isteğine göre yeniden yazılıyor.');const cerr=t=>{const e=$('e'+i);if(e)e.textContent=t};
+ try{const o=S.cre[i],c=await sample.json(`${brief()}\n\n${RULES}\n\n${task()}\n\nMEVCUT KREATİF:\n${JSON.stringify({...o,ok:undefined,total:undefined})}\n\nKullanıcının değişiklik isteği: ${want}\n\nYalnızca isteneni değiştir. İstek kurallara aykırıysa en yakın uygun hâlini yaz ve riskNotu içinde açıkla. Yalnızca tek JSON nesnesi döndür:\n${SHAPE}`,await opts());
+  if(!c?.hook)throw{code:'invalid_json'};free(i);S.cre[i]=clean(c,i);save();keep();cards();
+ }catch(x){cerr(say(x))}finally{busyOff()}
+}
+function research(){
+ const r=S.research;$('research').hidden=!r;if(!r)return;$('rh').textContent=`${r.ulke} pazarında ne gördük?`;$('rsum').textContent=r.ozet;
+ $('rbody').innerHTML=[['Kime sesleniyoruz','kitle'],['Nasıl düşünüyorlar','zihniyet'],['Rakipler ne yapıyor','rakip'],['Yasal olarak nelere dikkat','hukuk']].map(([h,k])=>`<div><h3>${h}</h3><ul>${r[k].map(x=>`<li>${E(x)}</li>`).join('')}</ul></div>`).join('')+`<div><h3>Kaynaklar</h3>${r.kaynaklar.some(k=>/^https?:\/\//.test(k.url))?`<ul>${r.kaynaklar.filter(k=>/^https?:\/\//.test(k.url)).map(k=>`<li><a href="${E(k.url)}">${E(k.title||k.url)}</a></li>`).join('')}</ul>`:`<p>${r.web?'Kaynak bağlantısı gelmedi.':'Bu hesapta web araması kapalı.'} Bilgileri kullanmadan önce doğrula.</p>`}</div>`;
+}
+/* kartlar */
+const DIM={'9:16':[1080,1920],'4:5':[1080,1350],'1:1':[1080,1080]};
+function cards(){
+ const ar=G().lang==='ar'?' dir="rtl" lang="ar"':` lang="${G().lang}"`,T=(h,p)=>`<div><dt>${h}</dt><dd><span${ar} style="display:block">${E(p.text)}</span>${G().lang==='tr'?'':`<span class="tr">${E(p.tr)}</span>`}</dd></div>`;
+ $('out').hidden=!S.cre;if(!S.cre)return;$('needvid').hidden=!!V.length;
+ $('cards').innerHTML=S.cre.map((c,i)=>`<article class="card" data-i="${i}"><h3>${i+1}. ${E(c.aci)}</h3><canvas id="cv${i}" aria-label="${i+1}. kreatifin önizlemesi"></canvas>
+ <div class="row"><button type="button" data-a="play">Önizle</button><button type="button" data-a="ok" aria-pressed="${c.ok}">${c.ok?'Onaylandı':'Onayla'}</button></div>
+ <dl>${T('Hook, ilk 3 saniye',c.hook)}${T('Caption',c.caption)}${T('Reklam başlığı',c.headline)}${T('Videodaki çağrı',c.cta)}</dl>
+ <details><summary>Ekrandaki yazılar (${c.overlays.length})</summary><dl>${c.overlays.map(o=>T(`${o.from.toFixed(1)}–${o.to.toFixed(1)} sn`,o)).join('')||'<p>Ara yazı yok.</p>'}</dl></details>
+ <p class="risk ${c.risk}"><b>Meta riski ${({dusuk:'düşük',orta:'orta',yuksek:'yüksek'})[c.risk]}.</b> ${E(c.riskNotu)}</p><p><b>Neden bu fikir?</b> ${E(c.neden)}</p>
+ <label for="w${i}">Ne değişsin?<textarea id="w${i}" rows="2" placeholder="Örneğin: Hook daha samimi olsun"></textarea></label>
+ <div class="row"><button type="button" data-a="rev">Değiştir</button><button type="button" data-a="copy">Metinleri kopyala</button></div>
+ <progress id="p${i}" max="1" value="0" hidden></progress><button type="button" class="go" data-a="save" ${R[i]?.blob?'':'hidden'}>Videoyu indir</button><p class="err" id="e${i}" role="alert"></p></article>`).join('');
+ stills();
+}
+const pack=(c,i)=>`${i+1}. KREATİF: ${c.aci}\n${G().country}, ${LANGS[G().lang][0]}\n\nCAPTION\n${c.caption.text}\n\nBAŞLIK\n${c.headline.text}\n\n--- Türkçe notlar (reklama ekleme) ---\nHook: ${c.hook.tr}\nCaption: ${c.caption.tr}\nBaşlık: ${c.headline.tr}\nRisk notu: ${c.riskNotu}`;
+$('cards').onclick=async e=>{
+ const b=e.target.closest('button[data-a]');if(!b)return;const i=+b.closest('.card').dataset.i,c=S.cre[i],a=b.dataset.a,er=$('e'+i);
+ if(a==='ok'){c.ok=!c.ok;b.setAttribute('aria-pressed',c.ok);b.textContent=c.ok?'Onaylandı':'Onayla';save()}
+ if(a==='rev'){const w=$('w'+i).value;w.trim()?revise(i,w):$('w'+i).focus()}
+ if(a==='copy')try{await navigator.clipboard.writeText(pack(c,i));b.textContent='Kopyalandı';setTimeout(()=>b.textContent='Metinleri kopyala',1800)}catch{er.textContent='Kopyalanamadı. Metni seçip elle kopyala.'}
+ if(a==='save'){const r=R[i];if(!dl){er.textContent='Bu görünümde indirme kapalı. Sayfanın kendi hesabındaki kopyasını aç.';return}try{await dl.save({filename:`reklam-${G().lang}-${i+1}.${r.ext}`,data:r.blob});er.textContent=r.ext==='mp4'?'':'Tarayıcın WebM verdi. Meta için MP4’e çevir veya güncel Chrome’da yeniden kurgula.'}catch(x){if(x.code!=='declined')er.textContent=x.code==='host_unavailable'?'Buradan indirilemiyor. Sayfayı bilgisayar tarayıcısında aç.':'İndirilemedi. Yeniden dene.'}}
+ if(a==='play'&&!busy){if(!V.length){er.textContent='Önce videonu yeniden seç.';return}busyOn('Önizleme oynatılıyor.');ctl=new AbortController();try{await run(i,false)}catch(x){er.textContent=fail(x)}finally{busyOff()}}
+};
+/* kurgu */
+const FONT=()=>G().lang==='ar'?'Cairo':'Montserrat',tiny=document.createElement('canvas');
+function lines(x,t,w){const o=[];let l='';for(const k of t.split(/\s+/)){const n=l?l+' '+k:k;if(l&&x.measureText(n).width>w){o.push(l);l=k}else l=n}if(l)o.push(l);return o}
+const lum=h=>{const n=parseInt(h.slice(1),16);return(.3*(n>>16)+.59*(n>>8&255)+.11*(n&255))>150};
+function label(x,t,W,cy,size,st,anchor){
+ if(!t)return;let s=size,l;const mw=W*.8;x.direction=G().lang==='ar'?'rtl':'ltr';x.textAlign='center';x.textBaseline='middle';
+ for(;;s*=.92){x.font=`800 ${s}px ${FONT()},sans-serif`;l=lines(x,t,mw);if((l.length<=4&&l.every(q=>x.measureText(q).width<=mw))||s<size*.45)break}
+ const lh=s*1.25,h=l.length*lh,p=s*.5,w=Math.max(...l.map(q=>x.measureText(q).width)),top=anchor==='top'?cy:cy-h/2;
+ if(st.bg){x.fillStyle=st.bg;x.beginPath();x.roundRect?x.roundRect(W/2-w/2-p,top-p*.7,w+2*p,h+p*1.4,s*.35):x.rect(W/2-w/2-p,top-p*.7,w+2*p,h+p*1.4);x.fill()}
+ l.forEach((q,j)=>{const y=top+lh*(j+.5);if(!st.bg){x.lineWidth=s*.2;x.lineJoin='round';x.strokeStyle='#000c';x.strokeText(q,W/2,y)}x.fillStyle=st.fg;x.fillText(q,W/2,y)});
+}
+function draw(cv,src,sw,sh,c,i,t){
+ const W=cv.width,H=cv.height,x=cv.getContext('2d');x.fillStyle='#10241c';x.fillRect(0,0,W,H);
+ if(src){const cov=Math.max(W/sw,H/sh),fit=Math.min(W/sw,H/sh),near=cov/fit<1.35;
+  if(!near){tiny.width=27;tiny.height=Math.round(27*H/W);tiny.getContext('2d').drawImage(src,(27-sw*cov*27/W)/2,(tiny.height-sh*cov*27/W)/2,sw*cov*27/W,sh*cov*27/W);x.imageSmoothingEnabled=true;x.drawImage(tiny,0,0,W,H);x.fillStyle='#0005';x.fillRect(0,0,W,H)}
+  const k=near?cov:fit;x.drawImage(src,(W-sw*k)/2,(H-sh*k)/2,sw*k,sh*k)}
+ const bc=S.color,bf=lum(bc)?'#111':'#fff',st=[{bg:'#fff',fg:'#111'},{fg:'#fff'},{bg:bc,fg:bf}][i%3],tall=S.fmt==='9:16',end=t>c.total-3;
+ if(t<3)label(x,c.hook.text,W,H*(tall?.15:.08),W*.075,st,'top');
+ const o=c.overlays.find(o=>t>=o.from&&t<o.to);if(o&&!end)label(x,o.text,W,H*(tall?.57:.8),W*.056,i%3===1?{bg:'#000b',fg:'#fff'}:st);
+ if(end&&t>=3||end&&c.total<6&&t>c.total/2)label(x,c.cta.text,W,H*(tall?.57:.8),W*.066,{bg:bc,fg:bf});
+}
+async function stills(){
+ const [w,h]=DIM[S.fmt],m=matchMedia('(pointer:coarse)').matches?2/3:1;await Promise.all([document.fonts.load('800 40px Montserrat','ğşıİ'),document.fonts.load('800 40px Cairo','عربي')]).catch(()=>{});
+ S.cre?.forEach(async(c,i)=>{const cv=$('cv'+i);if(!cv||busy&&R[i]?.on)return;cv.width=w*m;cv.height=h*m;const v=V[c.video];draw(cv,null,1,1,c,i,0);if(!v)return;const g=new Image;g.src=v.thumb;try{await g.decode();draw(cv,g,g.width,g.height,c,i,0)}catch{}});
+}
+const free=i=>{R[i]?.v?.remove();R[i]=null},freeAll=()=>{for(let i=0;i<3;i++)free(i)};
+function rig(i){const u=V[S.cre[i].video]?.url;if(!u)throw Error('video');if(R[i]?.u===u)return R[i];free(i);const v=mk(u),r=R[i]={v,u};
+ if(!ac)ac=new(self.AudioContext||self.webkitAudioContext);r.src=ac.createMediaElementSource(v);r.spk=ac.createGain();r.src.connect(r.spk).connect(ac.destination);return r}
+const MIME=()=>['video/mp4;codecs=avc1.640028,mp4a.40.2','video/mp4;codecs=avc1.42E01E,mp4a.40.2','video/mp4;codecs=avc1.640028,opus','video/mp4','video/webm;codecs=vp9,opus','video/webm'].find(m=>self.MediaRecorder?.isTypeSupported(m));
+const fail=x=>x?.message==='stop'?'':x?.message==='hidden'?'Sekme arka plana geçtiği için kurgu durdu. Sekmeyi önde tutup yeniden dene.':x?.message==='rec'?'Tarayıcın video kaydını desteklemiyor. Güncel Chrome ile bilgisayardan dene.':'Video oynatılamadı. Yeniden dene.';
+async function run(i,rec){
+ const c=S.cre[i],r=rig(i),v=r.v,cv=$('cv'+i),src=V[c.video],pr=$('p'+i);r.on=true;await ac.resume();
+ v.muted=S.sound==='mute';r.spk.gain.value=rec?0:1;let mr,parts=[],dest,done=0;pr.hidden=false;
+ const sig=ctl.signal,chk=()=>{if(sig.aborted)throw Error('stop');if(rec&&document.hidden)throw Error('hidden')};
+ try{
+  if(rec){const m=MIME();if(!m||!cv.captureStream)throw Error('rec');const st=cv.captureStream(30);if(S.sound!=='mute'){dest=ac.createMediaStreamDestination();r.src.connect(dest);dest.stream.getAudioTracks().forEach(t=>st.addTrack(t))}
+   mr=new MediaRecorder(st,{mimeType:m,videoBitsPerSecond:9e6,audioBitsPerSecond:128e3});mr.ondataavailable=e=>e.data.size&&parts.push(e.data);r.ext=m.includes('mp4')?'mp4':'webm'}
+  for(const s of c.segments){
+   chk();await seek(v,s.start);draw(cv,v,src.w,src.h,c,i,done);await v.play();if(mr)mr.state==='inactive'?mr.start(1000):mr.resume();
+   let last=performance.now(),lt=-1;
+   while(v.currentTime<s.end&&!v.ended){chk();if(v.currentTime!==lt){lt=v.currentTime;last=performance.now()}else if(performance.now()-last>8000)throw Error('stall');const t=done+Math.max(0,lt-s.start);draw(cv,v,src.w,src.h,c,i,t);pr.value=t/c.total;await new Promise(q=>{const h=setTimeout(q,250);requestAnimationFrame(()=>{clearTimeout(h);q()})})}
+   if(mr)mr.pause();v.pause();done+=s.end-s.start;
+  }
+  if(mr){const p=new Promise(q=>mr.onstop=q);mr.stop();await p;r.blob=new Blob(parts,{type:mr.mimeType});if(!r.blob.size)throw Error('rec')}
+ }finally{v.pause();if(mr&&mr.state!=='inactive')mr.stop();if(dest)r.src.disconnect(dest);r.on=false;pr.hidden=true}
+}
+$('render').onclick=async()=>{
+ if(busy)return;$('rerr').textContent='';const list=S.cre.map((c,i)=>c.ok?i:-1).filter(i=>i>=0);
+ if(!list.length){$('rerr').textContent='Önce en az bir kreatifi onayla.';return}if(!V.length){$('rerr').textContent='Önce videonu yukarıdan yeniden seç.';return}
+ ctl=new AbortController();busyOn('Kurgu başlıyor.');
+ try{list.forEach(i=>{const r=rig(i);r.v.muted=S.sound==='mute';r.spk.gain.value=0;r.v.play().then(()=>r.v.pause()).catch(()=>{})});await new Promise(q=>setTimeout(q,300));
+  for(const i of list){$('workt').textContent=`${i+1}. kreatif kurgulanıyor. Sekmeyi açık tut.`;await run(i,true);$('cards').querySelector(`[data-i="${i}"] [data-a=save]`).hidden=false}
+  $('rerr').textContent='';
+ }catch(x){$('rerr').textContent=fail(x)}finally{busyOff();stills()}
+};
+/* geçmiş */
+function keep(){const h=(read(OLD)||[]).filter(x=>x.id!==S.id);h.unshift(structuredClone(S));write(OLD,h.slice(0,12));old()}
+function old(){const h=read(OLD)||[];$('old').hidden=!h.length;$('oldlist').innerHTML=h.map(x=>`<button type="button" data-id="${E(x.id)}">${E(TYPES[x.type]?.[0])}, ${E(x.country)}, ${E(new Date(x.id).toLocaleDateString('tr-TR'))}</button>`).join('')}
+$('oldlist').onclick=e=>{const b=e.target.closest('button');if(!b||busy)return;const x=(read(OLD)||[]).find(q=>String(q.id)===b.dataset.id);if(x){freeAll();S={...blank(),...x};save();form();research();cards();$('out').scrollIntoView()}};
+const boot=d=>{const s=d?.type?d:read(KEY);if(s&&TYPES[s.type]&&LANGS[s.lang])S={...blank(),...s};form();research();cards();old()};
+self.claude?.hot?.ready?self.claude.hot.ready(boot):boot();
+(async()=>{const u=n=>self.claude?.use?self.claude.use(n).catch(()=>null):null;u('downloads')?.then(x=>dl=x);sample=await u('sample');$('noclaude').hidden=!!sample})();
+}</script></body></html>

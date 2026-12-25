@@ -58,6 +58,7 @@ progress{width:100%;height:10px;accent-color:#6f9b3d}
   <p class="err" id="noclaude" hidden>Bu sayfa şu anda Claude’a ulaşamıyor. Claude hesabınla giriş yapıp sayfayı claude.ai içinde aç. Formu doldurabilirsin, ama üretim çalışmaz.</p>
   <fieldset><legend>Bu reklam ne için?</legend><div class="types" id="types"></div></fieldset>
   <fieldset><legend>Hangi dilde ve ülkede çıkacak?</legend><div class="opts" id="langs"></div><div class="opts" id="countries"></div></fieldset>
+  <fieldset id="odakbox"><legend>Neyi öne çıkaralım?</legend><div class="opts" id="odak"></div><p class="hint" id="odakn"></p></fieldset>
   <fieldset><legend>Biraz detay ver</legend><div id="fields" style="display:grid;gap:14px"></div></fieldset>
   <fieldset><legend>Videonu ekle</legend>
    <label class="file" id="drop"><input type="file" id="file" accept="video/*" multiple>Video seç veya buraya bırak<br><span class="hint">1 video: üç farklı kurgu. 3 video: her birine bir kreatif. Video bilgisayarından veya telefonundan çıkmaz, Claude yalnızca küçük karelerini görür.</span></label>
@@ -100,10 +101,26 @@ es:['İspanyolca',['İspanya','Meksika','Kolombiya','Arjantin','Şili'],'Así se
 fr:['Fransızca',['Fransa','Belçika','İsviçre','Kanada'],'Voici comment créer une pub avec l’IA','En savoir plus','Yapay zekâ ile reklam işte böyle hazırlanıyor.'],
 nl:['Hollandaca',['Hollanda','Belçika'],'Zo maak je een advertentie met AI','Meer informatie','Yapay zekâ ile reklam böyle yapılıyor.']};
 const LAW={'Almanya':'FernUSG/ZFU izni (online eğitim, BGH III ZR 109/24), UWG, reklam işaretleme (Anzeige/Werbung), Impressum','Avusturya':'UWG, reklam işaretleme','İsviçre':'UWG, fiyat gösterimi','Fransa':'Loi 2023-451 (ticari etki), eğitim/CPF reklam kısıtları, loi Toubon (Fransızca zorunluluğu)','İspanya':'Ley General de Publicidad, influencer düzenlemesi','Hollanda':'Reclamecode Social Media, ACM kuralları','Belçika':'FOD Economie/SPF Economie reklam işaretleme kuralları','Birleşik Krallık':'ASA/CAP Code, kazanç iddiaları, #ad','ABD':'FTC kazanç iddiaları ve endorsement rehberi','Suudi Arabistan':'Mawthooq reklam lisansı, içerik/kültür kuralları','Birleşik Arap Emirlikleri':'UAE Media Council reklamveren izni, içerik kuralları','Türkiye':'Ticari Reklam Yönetmeliği, sosyal medya etkileyicileri kılavuzu (Reklam Kurulu)'};
-const ACA={ne:'UGC & AI Collaby Academy: UGC içerik üretimi, yapay zekâ ile görsel ve video, AI avatar, senaryo yazımı, CapCut kurgu, otomasyon, dijital ürün satışı ve Meta reklamları. Eğitim Skool üzerinden online. Üyeler portföyünü MatchAI platformuna yükleyebilir. Reklamı akademinin partneri veriyor. Gelir veya iş birliği garantisi yoktur.',kim:'UGC ve yapay zekâ ile içerik üretmeyi öğrenmek isteyenler; yeni başlayanlar da olabilir',fiyat:'333 Euro',eylem:'Bağlantıdan programı incelesin'};
+const PROMO=new Date()<new Date(2027,0,1);
+const ACA={ne:'UGC & AI Collaby Academy: yapay zeka ile görsel, video, avatar ve seslendirme üretimi; markalar için UGC içerik; portföy, teklif ve fiyatlandırma; görünürlük, reklam yönetimi ve kendi dijital düzenini kurma. Online eğitim, ayda iki canlı Zoom eğitimi ve topluluk. Reklamı akademinin satış ortağı veriyor.',kim:'24-45 yaş (ana hedef 27-39), çoğunlukla meslek sahibi kadınlar. Mesleğinin yanında yeni bir uzmanlık istiyor, yapay zekayı merak ediyor ama nereden başlayacağını bilmiyor.',fiyat:PROMO?'€272 (31 Aralık 2026’ya kadar, normal fiyat €327)':'€327',eylem:'Bağlantıdan programı incelesin'};
+const ODAK={uc:'Her kreatifte biri',match:'MatchAI',app:'Akademi App',global:'Collaby Global'};
+const OF={match:'MatchAI: akademinin yalnızca öğrencilere özel, yapay zeka üreticisi ile marka eşleştirme platformu. Öğrenci profilini ve portföyünü yükler; markalar portföyleri görür ve seçtiği öğrenciye mesaj atar. Öğrenciler markaları görmez. Üyeliğe dahil. Seçilme veya iş birliği garantisi YOK.',
+app:'Akademi App: sektöre ve konuma göre işletme bulma uygulaması. Sonuçlar iletişim bilgileriyle gelir, liste olarak indirilebilir. Müşteri bulma garantisi YOK. İzinsiz toplu e-posta/DM vaadi veya teşviki yazma; birçok ülkede (özellikle Almanya, UWG §7) yasaktır, riskNotu içinde hatırlat.',
+global:'Collaby Global: YAKINDA açılacak global satış altyapısı. 7 dil seçeneği ve kişiye hazır sunulan ödeme altyapısı (Wise ve Stripe tabanlı). Şu an kullanılabiliyormuş gibi yazma, "yakında" olduğunu hedef dilde belirt. Wise/Stripe adını reklam metninde kullanma, ortaklık veya onay ima etme. "Şirket kurmadan", "vergisiz" gibi hukuki iddia yazma.'};
+const HOUSE=`AKADEMİ BİLGİSİ VE YAZIM KURALLARI:
+- Akademi video kursu değil, üretime odaklı bir ekosistem: öğren, üret, görünür ol, markalarla buluş. Ajans veya iş bulma platformu DEĞİL; iş, gelir, eşleşme garantisi yok.
+- Yapay zeka modülleri Türkçe, İngilizce, Almanca, Arapça ve İspanyolca. Fransızca veya Hollandaca reklamda eğitimin o dilde olduğunu söyleme, riskNotu içinde uyar.
+- Yalnızca bu bilgileri kullan. "İlk", "tek", "en iyi" gibi kanıt isteyen iddia yazma. Satış ortaklığı komisyonunu reklama yazma.
+- Üçüncü taraf araç ve program adları, modül içi bilgi ve prompt geçmez. Yapay kıtlık yok.
+- Ton sıcak, akran seviyesinde, sakin ve dürüst; "ben" ile anlatır, "sen"e döner, bağırmaz. Önce izleyicinin kendini görmesi, sonra teklif.
+- İç ses ve duygular birinci kişiyle ("Nereden başlayacağımı bilmiyordum") anlatılır; izleyicinin durumu yüzüne söylenmez. Gerçek olmayan kişisel hikâye uydurma.
+- Türkçe metinlerde "AI" yerine "yapay zeka" yazılır (UGC & AI ve MatchAI adları hariç), "sistem" kelimesi kullanılmaz.
+- Duygusal içgörüler: rutin, geride kalma endişesi, bilgi kalabalığı, kameraya çıkma çekincesi, geç kaldım mı düşüncesi. Yaygın itirazlar: zaman, teknik bilgi, yüz göstermek, ücretsiz içerikten farkı. Bunları ülkenin kültürüne uyarla.`;
+const house=()=>G().type!=='academy'?'':`\n\n${HOUSE}\n\nÖNE ÇIKACAK ÖZELLİKLER:\n${S.odak==='uc'?`Kreatif 1 -> ${OF.match}\nKreatif 2 -> ${OF.app}\nKreatif 3 -> ${OF.global}`:`Üç kreatif de şu özelliği farklı açılardan anlatır -> ${OF[S.odak]}`}`;
+const AIN={tr:'Yapay zeka ile oluşturulmuştur',de:'Mit KI erstellt',en:'Created with AI',ar:'أُنشئ بالذكاء الاصطناعي',es:'Creado con IA',fr:'Créé avec l’IA',nl:'Gemaakt met AI'};
 const KEY='reklam-studyosu-1',OLD=KEY+'-gecmis';
 const read=k=>{try{return JSON.parse(localStorage.getItem(k))}catch{return null}},write=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch{}};
-const blank=()=>({type:'academy',lang:'de',country:'Almanya',f:{academy:{...ACA},course:{},brand:{},service:{}},wish:'',sound:'keep',said:'',dur:'20',fmt:'9:16',color:'#19382d',ai:false,research:null,cre:null});
+const blank=()=>({type:'academy',lang:'de',country:'Almanya',f:{academy:{...ACA},course:{},brand:{},service:{}},odak:'uc',wish:'',sound:'keep',said:'',dur:'20',fmt:'9:16',color:'#19382d',ai:false,research:null,cre:null});
 let S=blank(),V=[],R=[],sample=null,dl=null,ctl=null,busy=false,ac=null;
 const save=()=>{write(KEY,S);self.claude?.hot?.snapshot?.(()=>S)};
 const press=(o,v)=>Object.keys(o).map(k=>`<button type="button" data-v="${E(k)}" aria-pressed="${k===v}">${o[k]}</button>`).join('');
@@ -111,6 +128,7 @@ function form(){
  $('types').innerHTML=Object.keys(TYPES).map(k=>`<button type="button" class="${k==='academy'?'main':''}" data-v="${k}" aria-pressed="${k===S.type}">${E(TYPES[k][0])}<small>${E(TYPES[k][1])}</small></button>`).join('');
  $('langs').innerHTML=press(Object.fromEntries(Object.entries(LANGS).map(([k,v])=>[k,v[0]])),S.lang);
  $('countries').innerHTML=press(Object.fromEntries(LANGS[S.lang][1].map(c=>[c,c])),S.country);
+ $('odakbox').hidden=S.type!=='academy';$('odak').innerHTML=press(ODAK,S.odak);$('odakn').textContent=S.odak==='uc'?'Birinci kreatif MatchAI’ı, ikinci Akademi App’i, üçüncü Collaby Global’i anlatır.':'Üç kreatif de bunu farklı açılardan anlatır.';
  const f=S.f[S.type],l=LAB[S.type];
  $('fields').innerHTML=`<label for="f-ne">${E(l[0])}<textarea id="f-ne" data-f="ne" rows="4">${E(f.ne)}</textarea></label><label for="f-kim">${E(l[1])}<textarea id="f-kim" data-f="kim" rows="2">${E(f.kim)}</textarea></label><div class="two"><label for="f-fiyat">${E(l[2])}<input id="f-fiyat" data-f="fiyat" value="${E(f.fiyat)}"></label><label for="f-eylem">${E(l[3])}<input id="f-eylem" data-f="eylem" value="${E(f.eylem)}"></label></div>`;
  document.querySelectorAll('[data-k]').forEach(e=>e.type==='checkbox'?e.checked=S[e.dataset.k]:e.value=S[e.dataset.k]);
@@ -118,9 +136,10 @@ function form(){
 }
 function demo(){const l=LANGS[S.lang];$('demoHook').textContent=l[2];$('demoHook').dir=S.lang==='ar'?'rtl':'ltr';$('demoCta').textContent=l[3];$('demoTr').textContent='Türkçesi: '+l[4]}
 $('types').onclick=e=>{const b=e.target.closest('button');if(b){S.type=b.dataset.v;save();form()}};
+$('odak').onclick=e=>{const b=e.target.closest('button');if(b){S.odak=b.dataset.v;save();form()}};
 $('langs').onclick=e=>{const b=e.target.closest('button');if(b){S.lang=b.dataset.v;S.country=LANGS[S.lang][1][0];save();form()}};
 $('countries').onclick=e=>{const b=e.target.closest('button');if(b){S.country=b.dataset.v;save();form()}};
-$('brief').addEventListener('input',e=>{const t=e.target,d=t.dataset;if(d.f)S.f[S.type][d.f]=t.value;else if(d.k){S[d.k]=t.type==='checkbox'?t.checked:t.value;if(d.k==='sound')$('saidbox').hidden=S.sound!=='keep';if(['fmt','color','sound'].includes(d.k)&&S.cre){R.forEach(r=>r&&(r.blob=null));document.querySelectorAll('[data-a=save]').forEach(b=>b.hidden=true);if(!busy)stills()}}else return;save()});
+$('brief').addEventListener('input',e=>{const t=e.target,d=t.dataset;if(d.f)S.f[S.type][d.f]=t.value;else if(d.k){S[d.k]=t.type==='checkbox'?t.checked:t.value;if(d.k==='sound')$('saidbox').hidden=S.sound!=='keep';if(['fmt','color','sound','ai'].includes(d.k)&&S.cre){R.forEach(r=>r&&(r.blob=null));document.querySelectorAll('[data-a=save]').forEach(b=>b.hidden=true);if(!busy)stills()}}else return;save()});
 
 /* video okuma */
 const once=(v,ev,ms=8000)=>new Promise((ok,no)=>{const t=setTimeout(()=>{v.removeEventListener(ev,f);no(Error(ev))},ms),f=()=>{clearTimeout(t);ok()};v.addEventListener(ev,f,{once:true})});
@@ -193,14 +212,14 @@ $('brief').onsubmit=async e=>{
   const r=await sample.json(`Sen ${G().country} pazarını bilen bir Meta reklam stratejistisin. ${web?'Web araması yaparak':'Bildiklerinle'} şu teklif için pazar araştırması yap.\n${brief()}\n\nAraştır: hedef kitlenin zihniyeti, itirazları, dili; bu alandaki rakip reklamların yaklaşımı; güncel yasal kurallar${LAW[G().country]?' (özellikle doğrula: '+LAW[G().country]+')':''}; Meta kuralları. Emin olmadığını "doğrulanmalı" diye yaz. Kesin olmayan sayı verme.\nHer şeyi sade Türkçe yaz, her madde en çok 2 cümle. Yalnızca JSON döndür:\n{"ozet":"en önemli sonuç, 2 cümle","kitle":["2-4 madde"],"zihniyet":["2-4 madde"],"rakip":["2-3 madde"],"hukuk":["2-4 madde"],"kaynaklar":[{"title":"","url":"https://..."}]}`,{signal:ctl.signal,...(web?{webSearch:true}:{}),cache:{gcTime:864e5}});
   S.research={ulke:G().country,web,ozet:String(r?.ozet??''),kaynaklar:arr(r?.kaynaklar).slice(0,8).map(k=>({title:String(k?.title??''),url:String(k?.url??'')})),...Object.fromEntries(['kitle','zihniyet','rakip','hukuk'].map(k=>[k,arr(r?.[k]).map(String)]))};
   research();$('workt').textContent='Videon inceleniyor, üç kreatif yazılıyor.';
-  const c=await sample.json(`Sen ${G().country} için çalışan kıdemli bir reklam yazarı ve video kurgucususun.\n${brief()}\n\nPAZAR ARAŞTIRMASI:\n${JSON.stringify({...S.research,kaynaklar:undefined})}\n\n${RULES}\n\n${task()}\n\nBirbirinden gerçekten farklı 3 kreatif üret: farklı fikir, farklı hook, farklı kurgu (mümkünse farklı açılış sahnesi) ve farklı caption.${V.length===3?' Her kreatif sırasıyla 0, 1, 2 numaralı videoyu kullanır.':''} Yayımlamadan önce her metni kurallara göre denetle ve düzelt. Yalnızca 3 öğeli JSON dizisi döndür, öğe biçimi:\n${SHAPE}`,await opts());
+  const c=await sample.json(`Sen ${G().country} için çalışan kıdemli bir reklam yazarı ve video kurgucususun.\n${brief()}\n\nPAZAR ARAŞTIRMASI:\n${JSON.stringify({...S.research,kaynaklar:undefined})}\n\n${RULES}${house()}\n\n${task()}\n\nBirbirinden gerçekten farklı 3 kreatif üret: farklı fikir, farklı hook, farklı kurgu (mümkünse farklı açılış sahnesi) ve farklı caption.${V.length===3?' Her kreatif sırasıyla 0, 1, 2 numaralı videoyu kullanır.':''} Yayımlamadan önce her metni kurallara göre denetle ve düzelt. Yalnızca 3 öğeli JSON dizisi döndür, öğe biçimi:\n${SHAPE}`,await opts());
   if(arr(c).length<3)throw{code:'invalid_json'};
   freeAll();S.cre=c.slice(0,3).map(clean);S.id=Date.now();save();keep();cards();$('out').scrollIntoView();
  }catch(x){S.gen=prev;$('err').textContent=say(x);if(say(x))$('err').scrollIntoView({block:'center'})}finally{busyOff()}
 };
 async function revise(i,want){
  if(busy||!sample||!want.trim())return;ctl=new AbortController();busyOn('Kreatif isteğine göre yeniden yazılıyor.');const cerr=t=>{const e=$('e'+i);if(e)e.textContent=t};
- try{const o=S.cre[i],c=await sample.json(`${brief()}\n\n${RULES}\n\n${task()}\n\nMEVCUT KREATİF:\n${JSON.stringify({...o,ok:undefined,total:undefined})}\n\nKullanıcının değişiklik isteği: ${want}\n\nYalnızca isteneni değiştir. İstek kurallara aykırıysa en yakın uygun hâlini yaz ve riskNotu içinde açıkla. Yalnızca tek JSON nesnesi döndür:\n${SHAPE}`,await opts());
+ try{const o=S.cre[i],c=await sample.json(`${brief()}\n\n${RULES}${house()}\n\n${task()}\n\nMEVCUT KREATİF (${i+1}. sıradaki):\n${JSON.stringify({...o,ok:undefined,total:undefined})}\n\nKullanıcının değişiklik isteği: ${want}\n\nYalnızca isteneni değiştir. İstek kurallara aykırıysa en yakın uygun hâlini yaz ve riskNotu içinde açıkla. Yalnızca tek JSON nesnesi döndür:\n${SHAPE}`,await opts());
   if(!c?.hook)throw{code:'invalid_json'};free(i);S.cre[i]=clean(c,i);save();keep();cards();
  }catch(x){cerr(say(x))}finally{busyOff()}
 }
@@ -250,6 +269,7 @@ function draw(cv,src,sw,sh,c,i,t){
   const k=near?cov:fit;x.drawImage(src,(W-sw*k)/2,(H-sh*k)/2,sw*k,sh*k)}
  const bc=S.color,bf=lum(bc)?'#111':'#fff',st=[{bg:'#fff',fg:'#111'},{fg:'#fff'},{bg:bc,fg:bf}][i%3],tall=S.fmt==='9:16',end=t>c.total-3;
  if(t<3)label(x,c.hook.text,W,H*(tall?.15:.08),W*.075,st,'top');
+ if(S.ai){x.font=`800 ${W*.024}px ${FONT()},sans-serif`;x.textAlign='center';x.textBaseline='middle';x.lineWidth=W*.006;x.strokeStyle='#000b';x.fillStyle='#fff';const n=AIN[G().lang];x.strokeText(n,W/2,H*(tall?.125:.045));x.fillText(n,W/2,H*(tall?.125:.045))}
  const o=c.overlays.find(o=>t>=o.from&&t<o.to);if(o&&!end)label(x,o.text,W,H*(tall?.57:.8),W*.056,i%3===1?{bg:'#000b',fg:'#fff'}:st);
  if(end&&t>=3||end&&c.total<6&&t>c.total/2)label(x,c.cta.text,W,H*(tall?.57:.8),W*.066,{bg:bc,fg:bf});
 }
@@ -291,7 +311,7 @@ $('render').onclick=async()=>{
 function keep(){const h=(read(OLD)||[]).filter(x=>x.id!==S.id);h.unshift(structuredClone(S));write(OLD,h.slice(0,12));old()}
 function old(){const h=read(OLD)||[];$('old').hidden=!h.length;$('oldlist').innerHTML=h.map(x=>`<button type="button" data-id="${E(x.id)}">${E(TYPES[x.type]?.[0])}, ${E(x.country)}, ${E(new Date(x.id).toLocaleDateString('tr-TR'))}</button>`).join('')}
 $('oldlist').onclick=e=>{const b=e.target.closest('button');if(!b||busy)return;const x=(read(OLD)||[]).find(q=>String(q.id)===b.dataset.id);if(x){freeAll();S={...blank(),...x};save();form();research();cards();$('out').scrollIntoView()}};
-const boot=d=>{const s=d?.type?d:read(KEY);if(s&&TYPES[s.type]&&LANGS[s.lang])S={...blank(),...s};form();research();cards();old()};
+const boot=d=>{const s=d?.type?d:read(KEY);if(s&&TYPES[s.type]&&LANGS[s.lang])S={...blank(),...s};const a=S.f.academy;if(/^333 Euro$/.test(a.fiyat)||!PROMO&&/^€272/.test(a.fiyat))a.fiyat=ACA.fiyat;if(/Skool üzerinden online\. Üyeler/.test(a.ne)){a.ne=ACA.ne;a.kim=ACA.kim}form();research();cards();old()};
 self.claude?.hot?.ready?self.claude.hot.ready(boot):boot();
 (async()=>{const u=n=>self.claude?.use?self.claude.use(n).catch(()=>null):null;u('downloads')?.then(x=>dl=x);sample=await u('sample');$('noclaude').hidden=!!sample})();
 }</script></body></html>
